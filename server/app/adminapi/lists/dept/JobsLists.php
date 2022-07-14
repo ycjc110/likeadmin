@@ -15,15 +15,18 @@
 namespace app\adminapi\lists\dept;
 
 use app\adminapi\lists\BaseAdminDataLists;
+use app\common\enum\SoftDeleteEnum;
 use app\common\lists\ListsSearchInterface;
+use app\common\lists\ListsSoftDeleteInterface;
 use app\common\model\dept\Jobs;
+use think\db\BaseQuery;
 
 /**
  * 岗位列表
  * Class JobsLists
  * @package app\adminapi\lists\dept
  */
-class JobsLists extends BaseAdminDataLists implements ListsSearchInterface
+class JobsLists extends BaseAdminDataLists implements ListsSearchInterface, ListsSoftDeleteInterface
 {
 
     /**
@@ -49,7 +52,8 @@ class JobsLists extends BaseAdminDataLists implements ListsSearchInterface
      */
     public function lists(): array
     {
-        $lists = Jobs::where($this->searchWhere)
+        $lists = $this->query
+            ->where($this->searchWhere)
             ->append(['status_desc'])
             ->limit($this->limitOffset, $this->limitLength)
             ->order(['sort' => 'desc', 'id' => 'desc'])
@@ -68,7 +72,27 @@ class JobsLists extends BaseAdminDataLists implements ListsSearchInterface
      */
     public function count(): int
     {
-        return Jobs::where($this->searchWhere)->count();
+        return $this->query->where($this->searchWhere)->count();
     }
 
+    /**
+     * @notes 设置支持软删除的查询对象
+     * @author Non1TH
+     * @return BaseQuery
+     */
+    public function setSoftDeleteQuery(): BaseQuery
+    {
+        switch ($this->withTrashed) {
+            case SoftDeleteEnum::WITH_TRASHED:
+                $model = Jobs::withTrashed();
+                break;
+            case SoftDeleteEnum::ONLY_TRASHED:
+                $model = Jobs::onlyTrashed();
+                break;
+            default:
+                $model = (new Jobs)->db();
+        }
+
+        return $model;
+    }
 }
