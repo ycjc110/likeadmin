@@ -89,6 +89,7 @@
 <script lang="ts" setup>
 import type { ElTable, FormInstance } from 'element-plus'
 import EditPopup from './edit.vue'
+import feedback from '@/utils/feedback'
 import { deptDelete, deptLists } from '@/api/org/department'
 const tableRef = shallowRef<InstanceType<typeof ElTable>>()
 const editRef = shallowRef<InstanceType<typeof EditPopup>>()
@@ -131,6 +132,7 @@ const handleEdit = async (data: any) => {
 }
 
 const handleDelete = async (id: number) => {
+    await feedback.confirm('确定要删除？')
     await deptDelete({ id })
     getLists()
 }

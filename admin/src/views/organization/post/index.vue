@@ -73,6 +73,7 @@
 <script lang="ts" setup>
 import { jobsDelete, jobsLists } from '@/api/org/post'
 import { usePaging } from '@/hooks/usePaging'
+import feedback from '@/utils/feedback'
 import EditPopup from './edit.vue'
 const editRef = shallowRef<InstanceType<typeof EditPopup>>()
 const showEdit = ref(false)
@@ -101,6 +102,7 @@ const handleEdit = async (data: any) => {
 }
 
 const handleDelete = async (id: number) => {
+    await feedback.confirm('确定要删除？')
     await jobsDelete({ id })
     getLists()
 }
