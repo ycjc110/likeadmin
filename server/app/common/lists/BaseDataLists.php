@@ -17,9 +17,11 @@ namespace app\common\lists;
 
 
 use app\common\enum\ExportEnum;
+use app\common\enum\SoftDeleteEnum;
 use app\common\service\JsonService;
 use app\common\validate\ListsValidate;
 use app\Request;
+use think\db\BaseQuery;
 use think\facade\Config;
 
 /**
@@ -58,6 +60,8 @@ abstract class BaseDataLists implements ListsInterface
 
     public string $export;
 
+    protected int $withTrashed = SoftDeleteEnum::WITHOUT_TRASHED;
+    protected ?BaseQuery $query;
 
     public function __construct()
     {
@@ -67,6 +71,9 @@ abstract class BaseDataLists implements ListsInterface
         //请求参数设置
         $this->request = request();
         $this->params = $this->request->param();
+
+        //软删除处理
+        $this->initSoftDeleteSupport();
 
         //分页初始化
         $this->initPage();
@@ -202,6 +209,41 @@ abstract class BaseDataLists implements ListsInterface
                 return JsonService::throw($msg);
             }
 
+        }
+    }
+
+    /**
+     * @notes 初始化支持软删除的类
+     * @return bool
+     * @author Non1TH
+     */
+    private function initSoftDeleteSupport()
+    {
+        if ($this instanceof ListsSoftDeleteInterface) {
+            $trashed = $this->request->get('trashed/d');
+            if ($trashed == SoftDeleteEnum::WITH_TRASHED || $trashed == SoftDeleteEnum::ONLY_TRASHED) {
+                $this->withTrashed = $trashed;
+            }
+
+            $this->query = $this->setSoftDeleteQuery();
+
+            return true;
+        } else {
+            // 没有实现ListsSoftDeleteInterface接口的场景
+            $this->withTrashed = SoftDeleteEnum::WITHOUT_TRASHED;
+
+            preg_match('/^app\\\\adminapi\\\\lists\\\\(.*)Lists$/', static::class, $matches);
+            $modelClass = '\\app\\common\\model\\' . $matches[1] . 'Model';
+            if (class_exists($modelClass)) {
+                // 可以被自动查找的场景
+                $model = new $modelClass();
+                $this->query = $model->db();
+            } else {
+                // 无法查找到模型时设置为null
+                $this->query = null;
+            }
+
+            return false;
         }
     }
 
