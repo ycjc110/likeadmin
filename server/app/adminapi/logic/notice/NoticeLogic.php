@@ -102,7 +102,9 @@ class NoticeLogic extends BaseLogic
             self::checkSet($params);
             // 拼装更新数据
             $updateData = [];
-            foreach ($params['template'] as $item) {
+            foreach ($params['template'] as $key=>$item) {
+                //加入类型转换
+                $item['type'] = explode('_',$key)[0];
                 $updateData[$item['type'] . '_notice'] = json_encode($item, JSON_UNESCAPED_UNICODE);
             }
             // 更新通知设置
@@ -137,11 +139,12 @@ class NoticeLogic extends BaseLogic
         // 通知类型
         $noticeType = ['system', 'sms', 'oa', 'mnp'];
 
-        foreach ($params['template'] as $item) {
+        foreach ($params['template'] as $key=>$item ) {
             if (!is_array($item)) {
                 throw new \Exception('模板项格式错误');
             }
-
+            //加入类型转换
+            $item['type'] = explode('_',$key)[0];
             if (!isset($item['type']) || !in_array($item['type'], $noticeType)) {
                 throw new \Exception('模板项缺少模板类型或模板类型有误');
             }
