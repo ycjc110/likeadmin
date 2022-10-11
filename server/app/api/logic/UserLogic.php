@@ -14,6 +14,7 @@
 
 namespace app\api\logic;
 
+use app\api\service\WechatUserService;
 use EasyWeChat\Factory;
 use app\common\{enum\notice\NoticeEnum,
     enum\user\UserTerminalEnum,
@@ -276,6 +277,46 @@ class UserLogic extends BaseLogic
             self::setError($e->getMessage());
             return false;
         }
+    }
+
+    /**
+     * @notes 修改微信小程序用户信息绑定到数据库
+     * @param int $userId
+     * @param $params
+     * @return bool
+     * @author wigen
+     * @date 2022/10/11
+     */
+    public static function modifyMninfo(int $userId,array $params){
+        try {
+            //如果头像不为空上传到本地服务器
+            if(!empty($params['headimgurl'])){
+                //还得查询一下openid这块逻辑是真滴无语
+                $user = User::alias('u')
+                    ->field('u.id,u.sn,u.nickname,u.avatar,u.mobile,u.is_disable,au.openid')
+                    ->join('user_auth au', 'au.user_id = u.id')
+                    ->where('u.id',$userId)
+                    ->findOrEmpty()->toArray();
+
+                $params['openid'] = $user['openid'];
+                $userServer = new WechatUserService($params, UserTerminalEnum::WECHAT_MMP);
+
+                $avatar_url = $userServer->getAvatarByWechat();
+
+            }
+            $params['avatar'] = !empty($avatar_url) ? $avatar_url :'';
+            $params['nickname'] = !empty($params['nickname']) ? $params['nickname'] :'';
+            $params['phone'] = !empty($params['phone']) ? $params['phone'] :'';
+
+            User::update($params,['id' => $userId]);
+
+            return true;
+
+        }catch (\Exception $e) {
+            self::setError($e->getMessage());
+            return false;
+        }
+
     }
 
 }

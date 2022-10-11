@@ -15,9 +15,12 @@ namespace app\api\controller;
 
 
 use app\api\logic\UserLogic;
+use app\api\service\WechatUserService;
 use app\api\validate\PasswordValidate;
 use app\api\validate\SetUserInfoValidate;
 use app\api\validate\UserValidate;
+use app\common\enum\user\UserTerminalEnum;
+
 
 /**
  * 用户控制器
@@ -106,7 +109,10 @@ class UserController extends BaseApiController
         if ($result === false) {
             return $this->fail(UserLogic::getError());
         }
-        return $this->success('绑定成功', [], 1, 1);
+        //wigen修改
+        //绑定成功了返回手机号
+        $result = UserLogic::info($this->userId);
+        return $this->success('绑定成功', $result, 1, 0);
     }
 
 
@@ -140,6 +146,23 @@ class UserController extends BaseApiController
         $result = UserLogic::bindMobile($params);
         if($result) {
             return $this->success('绑定成功', [], 1, 1);
+        }
+        return $this->fail(UserLogic::getError());
+    }
+
+    /**
+     * @notes 修改小程序用户头像，昵称，手机号
+     * @return \think\response\Json
+     * @author wigen
+     * @date 2022/10/11
+     */
+    public function modifyMninfo()
+    {
+
+
+        $res = UserLogic::modifyMninfo($this->userId,$this->request->param());
+        if($res){
+            return $this->success('修改成功', [], 1, 0);
         }
         return $this->fail(UserLogic::getError());
     }
