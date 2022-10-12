@@ -14,16 +14,16 @@
 
 namespace app\api\logic;
 
-use app\api\service\WechatUserService;
 use EasyWeChat\Factory;
-use app\common\{enum\notice\NoticeEnum,
+use app\common\{enum\FileEnum,
+    enum\notice\NoticeEnum,
     enum\user\UserTerminalEnum,
     logic\BaseLogic,
     model\user\User,
     model\user\UserAuth,
     service\sms\SmsDriver,
-    service\wechat\WeChatConfigService
-};
+    service\UploadService,
+    service\wechat\WeChatConfigService};
 use think\facade\Config;
 
 /**
@@ -280,7 +280,7 @@ class UserLogic extends BaseLogic
     }
 
     /**
-     * @notes 修改微信小程序用户信息绑定到数据库
+     * @notes 修改微信小程序用户信息到数据库
      * @param int $userId
      * @param $params
      * @return bool
@@ -290,21 +290,7 @@ class UserLogic extends BaseLogic
     public static function modifyMninfo(int $userId,array $params){
         try {
             //如果头像不为空上传到本地服务器
-            if(!empty($params['headimgurl'])){
-                //还得查询一下openid这块逻辑是真滴无语
-                $user = User::alias('u')
-                    ->field('u.id,u.sn,u.nickname,u.avatar,u.mobile,u.is_disable,au.openid')
-                    ->join('user_auth au', 'au.user_id = u.id')
-                    ->where('u.id',$userId)
-                    ->findOrEmpty()->toArray();
-
-                $params['openid'] = $user['openid'];
-                $userServer = new WechatUserService($params, UserTerminalEnum::WECHAT_MMP);
-
-                $avatar_url = $userServer->getAvatarByWechat();
-
-            }
-            $params['avatar'] = !empty($avatar_url) ? $avatar_url :'';
+            $params['avatar'] = !empty($params['headimgurl']) ? $params['headimgurl'] :'';
             $params['nickname'] = !empty($params['nickname']) ? $params['nickname'] :'';
             $params['phone'] = !empty($params['phone']) ? $params['phone'] :'';
 
