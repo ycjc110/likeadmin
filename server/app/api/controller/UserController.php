@@ -29,7 +29,7 @@ use app\common\enum\user\UserTerminalEnum;
  */
 class UserController extends BaseApiController
 {
-    public array $notNeedLogin = ['resetPassword'];
+    public array $notNeedLogin = ['resetPassword','sendNotice'];
 
 
     /**
@@ -163,6 +163,23 @@ class UserController extends BaseApiController
         $res = UserLogic::modifyMninfo($this->userId,$this->request->param());
         if($res){
             return $this->success('修改成功', [], 1, 0);
+        }
+        return $this->fail(UserLogic::getError());
+    }
+
+    /**
+     * @notes 给用户发送小程序订阅消息
+     * @return \think\response\Json
+     * @author wigen
+     * @date 2022/10/13
+     */
+
+    public function sendNotice()
+    {
+
+        $res = UserLogic::sendNotice();
+        if($res){
+            return $this->success('发送成功', []);
         }
         return $this->fail(UserLogic::getError());
     }
