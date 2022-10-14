@@ -15,14 +15,15 @@
 namespace app\api\logic;
 
 use EasyWeChat\Factory;
-use app\common\{enum\notice\NoticeEnum,
+use app\common\{enum\FileEnum,
+    enum\notice\NoticeEnum,
     enum\user\UserTerminalEnum,
     logic\BaseLogic,
     model\user\User,
     model\user\UserAuth,
     service\sms\SmsDriver,
-    service\wechat\WeChatConfigService
-};
+    service\UploadService,
+    service\wechat\WeChatConfigService};
 use think\facade\Config;
 
 /**
@@ -273,6 +274,68 @@ class UserLogic extends BaseLogic
 
             return true;
         } catch (\Exception $e) {
+            self::setError($e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * @notes 修改微信小程序用户信息到数据库
+     * @param int $userId
+     * @param $params
+     * @return bool
+     * @author wigen
+     * @date 2022/10/11
+     */
+    public static function modifyMninfo(int $userId,array $params){
+        try {
+            //如果头像不为空上传到本地服务器
+            $params['avatar'] = !empty($params['headimgurl']) ? $params['headimgurl'] :'';
+            $params['nickname'] = !empty($params['nickname']) ? $params['nickname'] :'';
+            $params['phone'] = !empty($params['phone']) ? $params['phone'] :'';
+
+            User::update($params,['id' => $userId]);
+
+            return true;
+
+        }catch (\Exception $e) {
+            self::setError($e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * @notes 小程序发送订阅消息
+     * @return bool
+     * @author wigen
+     * @date 2022/10/11
+     */
+
+    public static function sendNotice(){
+        try {
+            $getMnpConfig = WeChatConfigService::getMnpConfig();
+            $app = Factory::miniProgram($getMnpConfig);
+            $data = [
+                'template_id' => 'da0Y2LzUdmEc4H8EFTnvLfpSHWfGKDIBcGHpiS7NunI', // 所需下发的订阅模板id
+                'touser' => 'oRFH34iou2J-EINXNJwD3aY80RwI',     // 接收者（用户）的 openid
+                'page' => '',       // 点击模板卡片后的跳转页面，仅限本小程序内的页面。支持带参数,（示例index?foo=bar）。该字段不填则模板无跳转。
+                'data' => [         // 模板内容，格式形如 { "key1": { "value": any }, "key2": { "value": any } }
+                    'thing2' => [
+                        'value' => '用户已经提交',
+                    ],
+                    'time4' => [
+                        'value' => "2022-10-13",
+                    ],
+                    'thing5' => [
+                        'value' => '已经有人提交了,请及时去后台查看',
+                    ]
+                ],
+            ];
+
+            $app->subscribe_message->send($data);
+            return true;
+
+        }catch (\Exception $e) {
             self::setError($e->getMessage());
             return false;
         }
