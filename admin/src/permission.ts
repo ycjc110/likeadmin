@@ -41,9 +41,9 @@ router.beforeEach(async (to, from, next) => {
         } else {
             try {
                 await userStore.getUserInfo()
-                const routes = userStore.routes
+                const flatRoutes = userStore.flatRoutes
                 // 找到第一个有效路由
-                const routeName = findFirstValidRoute(routes)
+                const routeName = findFirstValidRoute(flatRoutes)
                 // 没有有效路由跳转到403页面
                 if (!routeName) {
                     clearAuthInfo()
@@ -55,7 +55,7 @@ router.beforeEach(async (to, from, next) => {
 
                 // 动态添加index路由
                 router.addRoute(INDEX_ROUTE)
-                routes.forEach((route: any) => {
+                flatRoutes.forEach((route: any) => {
                     // https 则不插入
                     if (isExternal(route.path)) {
                         return
