@@ -114,7 +114,8 @@ class AdminLists extends BaseAdminDataLists implements ListsExtendInterface, Lis
         $where = [];
         if (isset($this->params['role_id']) && $this->params['role_id'] != '') {
             $adminIds = AdminRole::where('role_id', $this->params['role_id'])->column('admin_id');
-            if (!empty($adminIds)) {
+            //修复如果我有多个管理角色，筛选未使用的管理角色时会把所有账号筛选出来
+            if (!empty($adminIds) || (isset($this->params['role_id']) && $this->params['role_id'] != '')) {
                 $where[] = ['id', 'in', $adminIds];
             }
         }
