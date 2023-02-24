@@ -119,9 +119,9 @@ abstract class BaseDataLists implements ListsInterface
         if (!($this instanceof ListsSearchInterface)) {
             return [];
         }
-        $startTime = $this->request->get('start_time');
+        $startTime = $this->request->get('start_time')??0;
         $this->startTime = strtotime($startTime);
-        $endTime = $this->request->get('end_time');
+        $endTime = $this->request->get('end_time')??0;
         $this->endTime = strtotime($endTime);
 
         $this->start = $this->request->get('start');
