@@ -59,7 +59,10 @@
                                 </template>
                             </el-table-column>
                             <el-table-column label="物理类型" prop="column_type" />
-                            <el-table-column label="必填" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_required" label="必填" @change="selectedAll('is_required')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_required"
@@ -68,7 +71,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="插入" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_insert" label="插入" @change="selectedAll('is_insert')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_insert"
@@ -77,7 +83,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="编辑" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_update" label="编辑" @change="selectedAll('is_update')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_update"
@@ -86,7 +95,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="列表" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_lists" label="列表" @change="selectedAll('is_lists')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_lists"
@@ -95,7 +107,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="查询" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_query" label="查询" @change="selectedAll('is_query')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_query"
@@ -523,6 +538,41 @@ const onSubmit = async () => {
         }
     }
 }
+type selectedAllObjType = {
+    is_required: number,
+    is_insert: number,
+    is_update: number,
+    is_lists: number,
+    is_query: number,
+}
+const selectedAllObj: selectedAllObjType = reactive({
+    is_required: 0,
+    is_insert: 0,
+    is_update: 0,
+    is_lists: 0,
+    is_query: 0,
+});
+const selectedAll = (type)=>{
+    if (selectedAllObj[type]) {
+        formData.table_column.forEach((item) => {
+            item[type] = 1;
+        });
+    } else {
+        formData.table_column.forEach((item) => {
+            item[type] = 0;
+        });
+    }
+}
+watchEffect(()=>{
+    Object.keys(selectedAllObj).forEach(function (key) {
+        if(formData.table_column.length > 0
+            && formData.table_column.every(target=>target[key] === 1)){
+            selectedAllObj[key] = 1
+        } else {
+            selectedAllObj[key] = 0
+        }
+    });
+})
 
 getDetails()
 </script>
