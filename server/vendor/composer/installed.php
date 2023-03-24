@@ -3,7 +3,7 @@
         'name' => 'topthink/think',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => 'd6aba01ba9457ca95b21290f0184669e51b962ad',
+        'reference' => '8e14fd3de5616fff85037b7ad6da07abba60043c',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -601,7 +601,7 @@
         'topthink/think' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => 'd6aba01ba9457ca95b21290f0184669e51b962ad',
+            'reference' => '8e14fd3de5616fff85037b7ad6da07abba60043c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
