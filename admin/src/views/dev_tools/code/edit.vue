@@ -538,6 +538,7 @@ const onSubmit = async () => {
         }
     }
 }
+
 type selectedAllObjType = {
     is_required: number,
     is_insert: number,
@@ -552,7 +553,7 @@ const selectedAllObj: selectedAllObjType = reactive({
     is_lists: 0,
     is_query: 0,
 });
-const selectedAll = (type)=>{
+const selectedAll = (type: 'is_required'|'is_insert'|'is_update'|'is_lists'|'is_query')=>{
     if (selectedAllObj[type]) {
         formData.table_column.forEach((item) => {
             item[type] = 1;
@@ -564,12 +565,13 @@ const selectedAll = (type)=>{
     }
 }
 watchEffect(()=>{
-    Object.keys(selectedAllObj).forEach(function (key) {
+    // (Object.keys(selectedAllObj) as (keyof selectedAllObjType)[]).forEach((key: string) => {
+    (Object.keys(selectedAllObj) as Array<keyof selectedAllObjType>).forEach((key) => {
         if(formData.table_column.length > 0
             && formData.table_column.every(target=>target[key] === 1)){
-            selectedAllObj[key] = 1
+            selectedAllObj[key as keyof selectedAllObjType] = 1
         } else {
-            selectedAllObj[key] = 0
+            selectedAllObj[key as keyof selectedAllObjType] = 0
         }
     });
 })
