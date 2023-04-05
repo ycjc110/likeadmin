@@ -443,7 +443,13 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
     public function getModuleGenerateDir()
     {
         $dir = dirname(app()->getRootPath()) . '/admin/src/views/' . $this->getTableName() . '/';
+        // $dir = dirname(app()->getRootPath()) . '/admin/src/views/';
         $this->checkDir($dir);
+        // if (!empty($this->classDir)) {
+        //     $dir .= $this->classDir . '/';
+        //     $this->checkDir($dir);
+        // }
+        // var_dump('edit$dir', $dir);die;
         return $dir;
     }
 

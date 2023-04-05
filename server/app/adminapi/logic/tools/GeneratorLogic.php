@@ -205,11 +205,13 @@ class GeneratorLogic extends BaseLogic
             $tables = GenerateTable::with(['table_column'])
                 ->whereIn('id', $params['id'])
                 ->select()->toArray();
-
+            // 创建类的实例 已经存在则直接获取
             $generator = app()->make(GenerateService::class);
+            // 删除生成文件夹内容
             $generator->delGenerateDirContent();
             $flag = array_unique(array_column($tables, 'table_name'));
             $flag = implode(',', $flag);
+            // 设置生成状态
             $generator->setGenerateFlag(md5($flag . time()), false);
 
             // 循环生成

@@ -202,11 +202,15 @@ abstract class BaseGenerator
         //生成方式  0-压缩包下载 1-生成到模块
         if ($this->tableData['generate_type']) {
             // 生成路径
+            // getModuleGenerateDir() 获取文件生成到模块的文件夹路径
+            // getGenerateName() 生成文件名
             $path = $this->getModuleGenerateDir() . $this->getGenerateName();
         } else {
             // 生成到runtime目录
             $path = $this->getRuntimeGenerateDir() . $this->getGenerateName();
         }
+        // var_dump('$this->getModuleGenerateDir()', $this->getModuleGenerateDir());
+        // var_dump('$this->getGenerateName()', $this->getGenerateName());
         // 写入内容
         file_put_contents($path, $this->content);
     }

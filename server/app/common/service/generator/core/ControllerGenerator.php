@@ -49,23 +49,26 @@ class ControllerGenerator extends BaseGenerator implements GenerateInterface
 
         // 等待替换的内容
         $waitReplace = [
-            $this->getNameSpaceContent(),
-            $this->getUseContent(),
-            $this->getClassCommentContent(),
-            $this->getUpperCamelName(),
-            $this->moduleName,
-            $this->getPackageNameContent(),
-            $this->getExtendsControllerContent(),
-            $this->tableData['class_comment'],
-            $this->getAuthorContent(),
-            $this->getNoteDateContent(),
+            $this->getNameSpaceContent(),           // 获取命名空间内容
+            $this->getUseContent(),                 // 获取use模板内容
+            $this->getClassCommentContent(),        // 获取类描述内容
+            $this->getUpperCamelName(),             // 大驼峰命名
+            $this->moduleName,                      // 模块名
+            $this->getPackageNameContent(),         // 获取包名
+            $this->getExtendsControllerContent(),   // 获取继承控制器
+            $this->tableData['class_comment'],      // menu1
+            $this->getAuthorContent(),              // 获取作者信息
+            $this->getNoteDateContent(),            // 代码生成备注时间
         ];
-
+        // 获取模板路径
         $templatePath = $this->getTemplatePath('php/controller');
 
-        // 替换内容
+        // 替换内容 str_replace
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
-
+        // var_dump('$needReplace', $needReplace);
+        // var_dump('$waitReplace', $waitReplace);
+        // var_dump('$templatePath', $templatePath);
+        // var_dump('$content', $content);die;
         $this->setContent($content);
     }
 
