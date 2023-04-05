@@ -204,7 +204,9 @@ class GeneratorLogic extends BaseLogic
     {
         try {
             // 获取数据表信息
-            $tables = GenerateTable::with(['table_column'])
+            $tables = GenerateTable::with(['table_column' => function ($query) {
+                    $query->order('sort');
+                }])
                 ->whereIn('id', $params['id'])
                 ->select()->toArray();
             // 创建类的实例 已经存在则直接获取
@@ -249,7 +251,9 @@ class GeneratorLogic extends BaseLogic
     {
         try {
             // 获取数据表信息
-            $table = GenerateTable::with(['table_column'])
+            $table = GenerateTable::with(['table_column' => function ($query) {
+                    $query->order('sort');
+                }])
                 ->whereIn('id', $params['id'])
                 ->findOrEmpty()->toArray();
 

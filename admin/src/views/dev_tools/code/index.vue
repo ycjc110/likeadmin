@@ -35,7 +35,7 @@
                         <template #icon>
                             <icon name="el-icon-Plus" />
                         </template>
-                        导入数据表1
+                        导入数据表
                     </el-button>
                 </data-table>
                 <el-button
