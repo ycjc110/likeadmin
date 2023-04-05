@@ -67,7 +67,7 @@ class ControllerGenerator extends BaseGenerator implements GenerateInterface
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
         // var_dump('$needReplace', $needReplace);
         // var_dump('$waitReplace', $waitReplace);
-        // var_dump('$templatePath', $templatePath);
+        var_dump('$templatePath', $templatePath);
         // var_dump('$content', $content);die;
         $this->setContent($content);
     }
