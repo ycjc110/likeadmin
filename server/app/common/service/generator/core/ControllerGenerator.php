@@ -24,7 +24,13 @@ namespace app\common\service\generator\core;
  */
 class ControllerGenerator extends BaseGenerator implements GenerateInterface
 {
-
+    /**
+     * 模板路径配置
+     */
+    private $stubPathType = [
+        'php'=>'php/controller',
+        'php8'=>'php/controller',
+    ];
     /**
      * @notes 替换变量
      * @return mixed|void
@@ -67,7 +73,7 @@ class ControllerGenerator extends BaseGenerator implements GenerateInterface
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
         // var_dump('$needReplace', $needReplace);
         // var_dump('$waitReplace', $waitReplace);
-        var_dump('$templatePath', $templatePath);
+        // var_dump('$templatePath', $templatePath);
         // var_dump('$content', $content);die;
         $this->setContent($content);
     }

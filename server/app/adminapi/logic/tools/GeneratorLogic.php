@@ -39,10 +39,12 @@ class GeneratorLogic extends BaseLogic
      */
     public static function getTableDetail($params): array
     {
-        $detail = GenerateTable::with('table_column')
+        $detail = GenerateTable::with(['table_column' => function ($query) {
+                $query->order('sort');
+            }])
             ->findOrEmpty((int)$params['id'])
             ->toArray();
-
+        // var_dump('getTableDetail', $detail);die;
         $options = self::formatConfigByTableData($detail);
         $detail['menu'] = $options['menu'];
         $detail['delete'] = $options['delete'];
@@ -321,9 +323,11 @@ class GeneratorLogic extends BaseLogic
     public static function initTableColumn($column, $tableId)
     {
         $defaultColumn = ['id', 'create_time', 'update_time', 'delete_time'];
+        // var_dump('initTableColumn1', $column, $tableId);
 
         $insertColumn = [];
-        foreach ($column as $value) {
+        foreach ($column as $str => $value) {
+            // var_dump('initTableColumn2', $str, $value);die;
             $required = 0;
             if ($value['notnull'] && !$value['primary'] && !in_array($value['name'], $defaultColumn)) {
                 $required = 1;
@@ -336,6 +340,7 @@ class GeneratorLogic extends BaseLogic
                 'column_type' => self::getDbFieldType($value['type']),
                 'is_required' => $required,
                 'is_pk' => $value['primary'] ? 1 : 0,
+                'sort' => get_key_position($str, $column),
             ];
 
             if (!in_array($value['name'], $defaultColumn)) {

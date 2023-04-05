@@ -74,8 +74,12 @@ const formData = reactive({
 const { pager, getLists, resetParams, resetPage } = usePaging({
     fetchFun: dataTable,
     params: formData,
-    size: 10
+    size: 50
 })
+// console.log('pager', pager);
+// console.log('getLists', getLists);
+// console.log('resetParams', resetParams);
+// console.log('resetPage', resetPage);
 
 const selectData = ref<any[]>([])
 
@@ -85,7 +89,7 @@ const handleSelectionChange = (val: any[]) => {
         comment
     }))
 }
-
+// 点击确定
 const handleConfirm = async () => {
     if (!selectData.value.length) return feedback.msgError('请选择数据表')
     await selectTable({
