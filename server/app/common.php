@@ -210,7 +210,7 @@ function get_file_domain($content)
 {
     if (empty($content)){
         return $content;
-    }server/app/common.php
+    }
     $preg = '/(<img .*?src=")[^https|^http](.*?)(".*?>)/is';
     $fileUrl = FileService::getFileUrl();
     return preg_replace($preg, "\${1}$fileUrl\${2}\${3}", $content);
