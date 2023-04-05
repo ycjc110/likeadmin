@@ -171,6 +171,11 @@
                                     </el-select>
                                 </template>
                             </el-table-column>
+                            <el-table-column label="字段排序" prop="column_comment" min-width="60">
+                                <template v-slot="{ row }">
+                                    <el-input v-model="row.sort" clearable />
+                                </template>
+                            </el-table-column>
                         </el-table>
                     </el-tab-pane>
                     <el-tab-pane label="生成配置" name="config">
@@ -528,7 +533,9 @@ const { optionsData } = useDictOptions<{
 
 const onSubmit = async () => {
     try {
+        // console.log(formRef.value);
         await formRef.value?.validate()
+        // console.log('formData', formData); return;
         await generateEdit(formData)
         router.back()
     } catch (error: any) {

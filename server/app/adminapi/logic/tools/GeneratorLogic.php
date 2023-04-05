@@ -40,7 +40,7 @@ class GeneratorLogic extends BaseLogic
     public static function getTableDetail($params): array
     {
         $detail = GenerateTable::with(['table_column' => function ($query) {
-                $query->order('sort');
+                $query->order('sort', 'desc');
             }])
             ->findOrEmpty((int)$params['id'])
             ->toArray();
@@ -122,6 +122,7 @@ class GeneratorLogic extends BaseLogic
                     'column_comment' => $item['column_comment'] ?? '',
                     'is_required' => $item['is_required'] ?? 0,
                     'is_insert' => $item['is_insert'] ?? 0,
+                    'sort' => $item['sort'] ?? 0,
                     'is_update' => $item['is_update'] ?? 0,
                     'is_lists' => $item['is_lists'] ?? 0,
                     'is_query' => $item['is_query'] ?? 0,
@@ -205,7 +206,7 @@ class GeneratorLogic extends BaseLogic
         try {
             // 获取数据表信息
             $tables = GenerateTable::with(['table_column' => function ($query) {
-                    $query->order('sort');
+                    $query->order('sort', 'desc');
                 }])
                 ->whereIn('id', $params['id'])
                 ->select()->toArray();
@@ -252,7 +253,7 @@ class GeneratorLogic extends BaseLogic
         try {
             // 获取数据表信息
             $table = GenerateTable::with(['table_column' => function ($query) {
-                    $query->order('sort');
+                    $query->order('sort', 'desc');
                 }])
                 ->whereIn('id', $params['id'])
                 ->findOrEmpty()->toArray();
@@ -344,7 +345,7 @@ class GeneratorLogic extends BaseLogic
                 'column_type' => self::getDbFieldType($value['type']),
                 'is_required' => $required,
                 'is_pk' => $value['primary'] ? 1 : 0,
-                'sort' => get_key_position($str, $column),
+                'sort' => count($column) - get_key_position($str, $column) + 1,
             ];
 
             if (!in_array($value['name'], $defaultColumn)) {
