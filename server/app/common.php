@@ -208,6 +208,9 @@ function clear_file_domain($content)
  */
 function get_file_domain($content)
 {
+    if (empty($content)){
+        return $content;
+    }
     $preg = '/(<img .*?src=")[^https|^http](.*?)(".*?>)/is';
     $fileUrl = FileService::getFileUrl();
     return preg_replace($preg, "\${1}$fileUrl\${2}\${3}", $content);
