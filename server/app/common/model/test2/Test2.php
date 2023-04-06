@@ -16,26 +16,26 @@ namespace app\common\model\test2;
 
 
 use app\common\model\BaseModel;
-use think\model\concern\SoftDelete;
+
 
 
 /**
- * test2模型
+ * 测试2模型
  * Class Test2
  * @package app\common\model\test2
  */
 class Test2 extends BaseModel
 {
-    use SoftDelete;
+    
     protected $name = 'test2';
-    protected $deleteTime = 'delete_time';
+    
 
     
     /**
      * @notes 关联test1_1to2_test2
      * @return \think\model\relation\HasMany
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function test1_1to2_test2()
     {

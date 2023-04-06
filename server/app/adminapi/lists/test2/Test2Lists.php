@@ -21,7 +21,7 @@ use app\common\lists\ListsSearchInterface;
 
 
 /**
- * test2列表
+ * 测试2列表
  * Class Test2Lists
  * @package app\adminapi\liststest2
  */
@@ -33,30 +33,31 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 设置搜索条件
      * @return \string[][]
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function setSearch(): array
     {
         return [
-            '=' => ['pid'],
-            '%like%' => ['name', 'pname'],
+            'like%' => ['name'],
+            'in' => ['pid'],
+            '%like%' => ['pname', 'content'],
         ];
     }
 
 
     /**
-     * @notes 获取test2列表
+     * @notes 获取测试2列表
      * @return array
      * @throws \think\db\exception\DataNotFoundException
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function lists(): array
     {
         return Test2::where($this->searchWhere)
-            ->field(['id', 'name', 'pid', 'pname', 'create_time'])
+            ->field(['id', 'name', 'pid', 'pname', 'content', 'create_time'])
             ->limit($this->limitOffset, $this->limitLength)
             ->order(['id' => 'desc'])
             ->select()
@@ -65,10 +66,10 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
 
 
     /**
-     * @notes 获取test2数量
+     * @notes 获取测试2数量
      * @return int
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function count(): int
     {

@@ -129,6 +129,8 @@
                                         <el-option label="<" value="<" />
                                         <el-option label="<=" value="<=" />
                                         <el-option label="LIKE" value="like" />
+                                        <el-option label="LIKE%" value="like%" />
+                                        <el-option label="in" value="in" />
                                         <el-option label="BETWEEN" value="between" />
                                     </el-select>
                                 </template>

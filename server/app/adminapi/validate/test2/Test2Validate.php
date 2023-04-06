@@ -19,7 +19,7 @@ use app\common\validate\BaseValidate;
 
 
 /**
- * test2验证器
+ * 测试2验证器
  * Class Test2Validate
  * @package app\adminapi\validate\test2
  */
@@ -52,7 +52,7 @@ class Test2Validate extends BaseValidate
      * @notes 添加场景
      * @return Test2Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function sceneAdd()
     {
@@ -64,7 +64,7 @@ class Test2Validate extends BaseValidate
      * @notes 编辑场景
      * @return Test2Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function sceneEdit()
     {
@@ -76,7 +76,7 @@ class Test2Validate extends BaseValidate
      * @notes 删除场景
      * @return Test2Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function sceneDelete()
     {
@@ -88,7 +88,7 @@ class Test2Validate extends BaseValidate
      * @notes 详情场景
      * @return Test2Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function sceneDetail()
     {

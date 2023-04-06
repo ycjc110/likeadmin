@@ -23,7 +23,7 @@ use app\adminapi\validate\test2\Test2Validate;
 
 
 /**
- * test2控制器
+ * 测试2控制器
  * Class Test2Controller
  * @package app\adminapi\controller\test2
  */
@@ -32,10 +32,10 @@ class Test2Controller extends BaseAdminController
 
 
     /**
-     * @notes 获取test2列表
+     * @notes 获取测试2列表
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function lists()
     {
@@ -44,10 +44,10 @@ class Test2Controller extends BaseAdminController
 
 
     /**
-     * @notes 添加test2
+     * @notes 添加测试2
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function add()
     {
@@ -61,10 +61,10 @@ class Test2Controller extends BaseAdminController
 
 
     /**
-     * @notes 编辑test2
+     * @notes 编辑测试2
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function edit()
     {
@@ -78,10 +78,10 @@ class Test2Controller extends BaseAdminController
 
 
     /**
-     * @notes 删除test2
+     * @notes 删除测试2
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function delete()
     {
@@ -92,10 +92,10 @@ class Test2Controller extends BaseAdminController
 
 
     /**
-     * @notes 获取test2详情
+     * @notes 获取测试2详情
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public function detail()
     {

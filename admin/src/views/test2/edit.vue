@@ -18,6 +18,9 @@
                 <el-form-item label="父级名称" prop="pname">
                     <el-input v-model="formData.pname" clearable placeholder="请输入父级名称" />
                 </el-form-item>
+                <el-form-item label="内容" prop="content">
+                    <el-input v-model="formData.content" clearable placeholder="请输入内容" />
+                </el-form-item>
             </el-form>
         </popup>
     </div>
@@ -52,6 +55,7 @@ const formData = reactive({
     name: '',
     pid: '',
     pname: '',
+    content: '',
 })
 
 

@@ -21,7 +21,7 @@ use think\facade\Db;
 
 
 /**
- * test2逻辑
+ * 测试2逻辑
  * Class Test2Logic
  * @package app\adminapi\logic\test2
  */
@@ -30,11 +30,11 @@ class Test2Logic extends BaseLogic
 
 
     /**
-     * @notes 添加test2
+     * @notes 添加测试2
      * @param array $params
      * @return bool
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public static function add(array $params): bool
     {
@@ -43,7 +43,8 @@ class Test2Logic extends BaseLogic
             Test2::create([
                 'name' => $params['name'],
                 'pid' => $params['pid'],
-                'pname' => $params['pname']
+                'pname' => $params['pname'],
+                'content' => $params['content']
             ]);
 
             Db::commit();
@@ -57,11 +58,11 @@ class Test2Logic extends BaseLogic
 
 
     /**
-     * @notes 编辑test2
+     * @notes 编辑测试2
      * @param array $params
      * @return bool
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public static function edit(array $params): bool
     {
@@ -70,7 +71,9 @@ class Test2Logic extends BaseLogic
             Test2::where('id', $params['id'])->update([
                 'name' => $params['name'],
                 'pid' => $params['pid'],
-                'pname' => $params['pname']
+                'pname' => $params['pname'],
+                'content' => $params['content'],
+                'create_time' => strtotime($params['create_time'])
             ]);
 
             Db::commit();
@@ -84,11 +87,11 @@ class Test2Logic extends BaseLogic
 
 
     /**
-     * @notes 删除test2
+     * @notes 删除测试2
      * @param array $params
      * @return bool
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public static function delete(array $params): bool
     {
@@ -97,11 +100,11 @@ class Test2Logic extends BaseLogic
 
 
     /**
-     * @notes 获取test2详情
+     * @notes 获取测试2详情
      * @param $params
      * @return array
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/07 04:14
      */
     public static function detail($params): array
     {
