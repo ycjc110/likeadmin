@@ -35,7 +35,7 @@ class Test2 extends BaseModel
      * @notes 关联test1_1to2_test2
      * @return \think\model\relation\HasMany
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function test1_1to2_test2()
     {

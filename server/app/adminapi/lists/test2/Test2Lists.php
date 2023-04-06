@@ -33,7 +33,7 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 设置搜索条件
      * @return \string[][]
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function setSearch(): array
     {
@@ -51,7 +51,7 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function lists(): array
     {
@@ -68,7 +68,7 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 获取test2数量
      * @return int
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function count(): int
     {

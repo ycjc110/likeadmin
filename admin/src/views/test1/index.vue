@@ -32,7 +32,7 @@
             <div class="mt-4">
                 <el-table :data="pager.lists" @selection-change="handleSelectionChange">
                     <el-table-column type="selection" width="55" />
-                    <el-table-column label="" prop="id" show-overflow-tooltip />
+                    <el-table-column label="ID" prop="id" show-overflow-tooltip />
                     <el-table-column label="名称" prop="name" show-overflow-tooltip />
                     <el-table-column label="创建时间" prop="create_time">
                         <template #default="{ row }">

@@ -35,7 +35,7 @@ class Test1Controller extends BaseAdminController
      * @notes 获取test1列表
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function lists()
     {
@@ -47,7 +47,7 @@ class Test1Controller extends BaseAdminController
      * @notes 添加test1
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function add()
     {
@@ -64,7 +64,7 @@ class Test1Controller extends BaseAdminController
      * @notes 编辑test1
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function edit()
     {
@@ -81,7 +81,7 @@ class Test1Controller extends BaseAdminController
      * @notes 删除test1
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function delete()
     {
@@ -95,7 +95,7 @@ class Test1Controller extends BaseAdminController
      * @notes 获取test1详情
      * @return \think\response\Json
      * @author likeadmin
-     * @date 2023/04/07 02:07
+     * @date 2023/04/07 02:23
      */
     public function detail()
     {
