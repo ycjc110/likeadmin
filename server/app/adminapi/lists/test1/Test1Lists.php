@@ -18,7 +18,7 @@ namespace app\adminapi\lists\test1;
 use app\adminapi\lists\BaseAdminDataLists;
 use app\common\model\test1\Test1;
 use app\common\lists\ListsSearchInterface;
-
+use app\common\model\test2\Test2;
 
 /**
  * test1列表
@@ -54,12 +54,14 @@ class Test1Lists extends BaseAdminDataLists implements ListsSearchInterface
      */
     public function lists(): array
     {
-        return Test1::where($this->searchWhere)
+        $test1Data = Test1::where($this->searchWhere)
             ->field(['id', 'name', 'create_time'])
             ->limit($this->limitOffset, $this->limitLength)
             ->order(['id' => 'desc'])
             ->select()
             ->toArray();
+
+        return $test1Data;
     }
 
 

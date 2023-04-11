@@ -17,6 +17,7 @@ namespace app\adminapi\lists\test2;
 
 use app\adminapi\lists\BaseAdminDataLists;
 use app\common\model\test2\Test2;
+use app\common\model\test1\Test1;
 use app\common\lists\ListsSearchInterface;
 
 
@@ -56,12 +57,31 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
      */
     public function lists(): array
     {
-        return Test2::where($this->searchWhere)
+        // var_dump('$this->searchWhere', $this->searchWhere);die;
+        $test2Data = Test2::where($this->searchWhere)
             ->field(['id', 'name', 'pid', 'pname', 'content', 'create_time'])
             ->limit($this->limitOffset, $this->limitLength)
             ->order(['id' => 'desc'])
             ->select()
             ->toArray();
+        // 父级表数据（'角色id'=>'角色名称')
+        $test1Data = Test1::column('*', 'id');
+        // var_dump('$test1Data', $test1Data);die;
+        //获取父级表数据
+        if(count($test2Data) > 0) {
+            foreach ($test2Data as $k => $v) {
+                if(count($test1Data) > 0) {
+                    foreach ($test1Data as $fk => $fv) {
+                        if($v['pid'] == $fk) {
+                            $test2Data[$k]['fData'] = $fv;
+                        }
+                    }
+                } else {
+                    $test2Data[$k]['fData'] = [];
+                }
+            }
+        }
+        return $test2Data;
     }
 
 

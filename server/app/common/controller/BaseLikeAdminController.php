@@ -73,7 +73,9 @@ class BaseLikeAdminController extends BaseController
         //（例如："app/adminapi/controller/auth/AdminController.php的lists()方法" =》 "app/adminapi/lists/auth/AminLists.php")
         //当对象为空时，自动创建列表对象
         if (is_null($lists)) {
+            // ucwords() 把每个单词的首字符转换为大写
             $listName = str_replace('.', '\\', App::getNamespace() . '\\lists\\' . $this->request->controller() . ucwords($this->request->action()));
+            // invoke() 调用反射实例化对象或者执行方法 支持依赖注入
             $lists = invoke($listName);
         }
         return JsonService::dataLists($lists);
