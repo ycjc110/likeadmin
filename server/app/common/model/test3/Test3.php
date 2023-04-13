@@ -32,12 +32,12 @@ class Test3 extends BaseModel
 
     
     /**
-     * @notes 关联test3stoonetest1
+     * @notes 关联test3ToTest1
      * @return \think\model\relation\HasOne
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
-    public function test3stoonetest1()
+    public function test3ToTest1()
     {
         return $this->hasOne(\app\common\model\test1\Test1::class, 'id', 'pid');
     }

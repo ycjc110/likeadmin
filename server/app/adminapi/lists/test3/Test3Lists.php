@@ -33,7 +33,7 @@ class Test3Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 设置搜索条件
      * @return \string[][]
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public function setSearch(): array
     {
@@ -50,11 +50,11 @@ class Test3Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public function lists(): array
     {
-        return Test3::with('test3stoonetest1')
+        return Test3::with('test3ToTest1')
             ->where($this->searchWhere)
             ->field(['id', 'name', 'pid', 'pname', 'content'])
             ->limit($this->limitOffset, $this->limitLength)
@@ -68,7 +68,7 @@ class Test3Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 获取测试3数量
      * @return int
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public function count(): int
     {

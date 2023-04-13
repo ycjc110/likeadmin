@@ -34,7 +34,7 @@ class Test3Logic extends BaseLogic
      * @param array $params
      * @return bool
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public static function add(array $params): bool
     {
@@ -62,7 +62,7 @@ class Test3Logic extends BaseLogic
      * @param array $params
      * @return bool
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public static function edit(array $params): bool
     {
@@ -90,7 +90,7 @@ class Test3Logic extends BaseLogic
      * @param array $params
      * @return bool
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public static function delete(array $params): bool
     {
@@ -103,7 +103,7 @@ class Test3Logic extends BaseLogic
      * @param $params
      * @return array
      * @author likeadmin
-     * @date 2023/04/14 02:57
+     * @date 2023/04/14 03:07
      */
     public static function detail($params): array
     {

@@ -424,10 +424,6 @@ const relationTypes = [
     {
         name: '一对多',
         value: 'has_many'
-    },
-    {
-        name: '多对一',
-        value: 'belongsTo'
     }
 ]
 const formData = reactive({
