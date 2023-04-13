@@ -33,13 +33,13 @@ class Test3 extends BaseModel
     
     /**
      * @notes 关联test3stoonetest1
-     * @return \think\model\relation\HasMany
+     * @return \think\model\relation\HasOne
      * @author likeadmin
-     * @date 2023/04/14 02:47
+     * @date 2023/04/14 02:57
      */
     public function test3stoonetest1()
     {
-        return $this->belongsTo(\app\common\model\test1\Test1::class, 'pid');
+        return $this->hasOne(\app\common\model\test1\Test1::class, 'id', 'pid');
     }
 
 }
