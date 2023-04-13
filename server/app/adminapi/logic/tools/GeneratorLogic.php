@@ -39,12 +39,11 @@ class GeneratorLogic extends BaseLogic
      */
     public static function getTableDetail($params): array
     {
-        $detail = GenerateTable::with(['table_column' => function ($query) {
+        $detail = GenerateTable::with(['table_type', 'table_column' => function ($query) {
                 $query->order('sort', 'desc');
             }])
             ->findOrEmpty((int)$params['id'])
             ->toArray();
-        // var_dump('getTableDetail', $detail);die;
         $options = self::formatConfigByTableData($detail);
         $detail['menu'] = $options['menu'];
         $detail['delete'] = $options['delete'];
