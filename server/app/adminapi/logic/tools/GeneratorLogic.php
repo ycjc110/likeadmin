@@ -18,6 +18,7 @@ use app\common\enum\GeneratorEnum;
 use app\common\logic\BaseLogic;
 use app\common\model\tools\GenerateColumn;
 use app\common\model\tools\GenerateTable;
+use app\common\model\generateType\GenerateType;
 use app\common\service\generator\GenerateService;
 use think\facade\Db;
 
@@ -39,7 +40,7 @@ class GeneratorLogic extends BaseLogic
      */
     public static function getTableDetail($params): array
     {
-        $detail = GenerateTable::with(['table_type', 'table_column' => function ($query) {
+        $detail = GenerateTable::with(['table_column' => function ($query) {
                 $query->order('sort', 'desc');
             }])
             ->findOrEmpty((int)$params['id'])
@@ -49,6 +50,7 @@ class GeneratorLogic extends BaseLogic
         $detail['delete'] = $options['delete'];
         $detail['tree'] = $options['tree'];
         $detail['relations'] = $options['relations'];
+        $detail['table_type_all'] = (new GenerateType)->field(['id', 'name'])->select()->toArray();
         return $detail;
     }
 

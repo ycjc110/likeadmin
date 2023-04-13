@@ -181,6 +181,19 @@
                         </el-table>
                     </el-tab-pane>
                     <el-tab-pane label="生成配置" name="config">
+                        <el-form-item label="生成类型" prop="config_type">
+                            <el-select
+                                class="w-80"
+                                v-model="formData.config_type"
+                            >
+                                <el-option
+                                    v-for="item in formData.table_type_all"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    :label="item.name"
+                                />
+                            </el-select>
+                        </el-form-item>
                         <el-form-item label="模板类型" prop="template_type">
                             <el-radio-group v-model="formData.template_type">
                                 <el-radio :label="0">单表（curd）</el-radio>
@@ -433,11 +446,13 @@ const formData = reactive({
     author: '',
     remark: '',
     template_type: 0,
+    config_type: 1,
     generate_type: 0,
     module_name: '',
     class_dir: '',
     class_comment: '',
     table_column: [] as any[],
+    table_type_all: [] as any[],
     menu: {
         pid: 0,
         name: '',
