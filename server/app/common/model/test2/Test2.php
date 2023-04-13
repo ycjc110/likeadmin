@@ -39,7 +39,7 @@ class Test2 extends BaseModel
      */
     public function test1totest2()
     {
-        return $this->hasMany(\app\common\model\test1\Test1::class, 'id', 'pid');
+        return $this->belongsTo(\app\common\model\test1\Test1::class, 'pid', 'id');
     }
 
 }

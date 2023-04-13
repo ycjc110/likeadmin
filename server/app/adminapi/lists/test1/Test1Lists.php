@@ -18,7 +18,7 @@ namespace app\adminapi\lists\test1;
 use app\adminapi\lists\BaseAdminDataLists;
 use app\common\model\test1\Test1;
 use app\common\lists\ListsSearchInterface;
-use app\common\model\test2\Test2;
+
 
 /**
  * test1列表
@@ -33,7 +33,7 @@ class Test1Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 设置搜索条件
      * @return \string[][]
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function setSearch(): array
     {
@@ -50,18 +50,17 @@ class Test1Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function lists(): array
     {
-        $test1Data = Test1::where($this->searchWhere)
+        return Test1::with('test1otostest2')
+            ->where($this->searchWhere)
             ->field(['id', 'name', 'create_time'])
             ->limit($this->limitOffset, $this->limitLength)
             ->order(['id' => 'desc'])
             ->select()
             ->toArray();
-
-        return $test1Data;
     }
 
 
@@ -69,7 +68,7 @@ class Test1Lists extends BaseAdminDataLists implements ListsSearchInterface
      * @notes 获取test1数量
      * @return int
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function count(): int
     {

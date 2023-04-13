@@ -50,7 +50,7 @@ class Test1Validate extends BaseValidate
      * @notes 添加场景
      * @return Test1Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function sceneAdd()
     {
@@ -62,7 +62,7 @@ class Test1Validate extends BaseValidate
      * @notes 编辑场景
      * @return Test1Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function sceneEdit()
     {
@@ -74,7 +74,7 @@ class Test1Validate extends BaseValidate
      * @notes 删除场景
      * @return Test1Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function sceneDelete()
     {
@@ -86,7 +86,7 @@ class Test1Validate extends BaseValidate
      * @notes 详情场景
      * @return Test1Validate
      * @author likeadmin
-     * @date 2023/04/07 02:23
+     * @date 2023/04/14 01:49
      */
     public function sceneDetail()
     {

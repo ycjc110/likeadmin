@@ -57,33 +57,13 @@ class Test2Lists extends BaseAdminDataLists implements ListsSearchInterface
      */
     public function lists(): array
     {
-        // var_dump('$this->searchWhere', $this->searchWhere);die;
-        $test2Data = Test2::with('test1totest2')
+        return Test2::with('test1totest2')
             ->where($this->searchWhere)
             ->field(['id', 'name', 'pid', 'pname', 'content', 'create_time'])
             ->limit($this->limitOffset, $this->limitLength)
             ->order(['id' => 'desc'])
             ->select()
             ->toArray();
-        // var_dump('$test2Data', $test2Data);die;
-        // // 父级表数据（'角色id'=>'角色名称')
-        // $test1Data = Test1::column('*', 'id');
-        // // var_dump('$test1Data', $test1Data);die;
-        // //获取父级表数据
-        // if(count($test2Data) > 0) {
-        //     foreach ($test2Data as $k => $v) {
-        //         if(count($test1Data) > 0) {
-        //             foreach ($test1Data as $fk => $fv) {
-        //                 if($v['pid'] == $fk) {
-        //                     $test2Data[$k]['fData'] = $fv;
-        //                 }
-        //             }
-        //         } else {
-        //             $test2Data[$k]['fData'] = [];
-        //         }
-        //     }
-        // }
-        return $test2Data;
     }
 
 

@@ -31,4 +31,15 @@ class Test1 extends BaseModel
     protected $deleteTime = 'delete_time';
 
     
+    /**
+     * @notes 关联test1otostest2
+     * @return \think\model\relation\HasMany
+     * @author likeadmin
+     * @date 2023/04/14 01:49
+     */
+    public function test1otostest2()
+    {
+        return $this->hasMany(\app\common\model\test2\Test2::class, 'pid', 'id');
+    }
+
 }
