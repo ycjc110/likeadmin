@@ -32,12 +32,12 @@ class Test2 extends BaseModel
 
     
     /**
-     * @notes 关联test1_1to2_test2
+     * @notes 关联test1totest2
      * @return \think\model\relation\HasMany
      * @author likeadmin
-     * @date 2023/04/07 04:14
+     * @date 2023/04/14 01:35
      */
-    public function test1_1to2_test2()
+    public function test1totest2()
     {
         return $this->hasMany(\app\common\model\test1\Test1::class, 'id', 'pid');
     }

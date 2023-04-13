@@ -15,8 +15,8 @@
                 <el-form-item label="父级名称" prop="pname">
                     <el-input class="w-[280px]" v-model="queryParams.pname" clearable placeholder="请输入父级名称" />
                 </el-form-item>
-                <el-form-item label="内容" prop="content">
-                    <el-input class="w-[280px]" v-model="queryParams.content" clearable placeholder="请输入内容" />
+                <el-form-item label="子内容" prop="content">
+                    <el-input class="w-[280px]" v-model="queryParams.content" clearable placeholder="请输入子内容" />
                 </el-form-item>
                 <el-form-item>
                     <el-button type="primary" @click="resetPage">查询</el-button>
@@ -45,7 +45,7 @@
                     <el-table-column label="名称" prop="name" show-overflow-tooltip />
                     <el-table-column label="父级id" prop="pid" show-overflow-tooltip />
                     <el-table-column label="父级名称" prop="pname" show-overflow-tooltip />
-                    <el-table-column label="内容" prop="content" show-overflow-tooltip />
+                    <el-table-column label="子内容" prop="content" show-overflow-tooltip />
                     <el-table-column label="创建时间" prop="create_time">
                         <template #default="{ row }">
                           <span>{{ row.create_time ? timeFormat(row.create_time, 'yyyy-mm-dd hh:MM:ss') : '' }}</span>
