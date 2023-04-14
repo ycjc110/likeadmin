@@ -1,3 +1,4 @@
+// vue3
 import request from '@/utils/request'
 
 // 系统菜单表列表

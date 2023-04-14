@@ -1,3 +1,4 @@
+<!-- vue3 -->
 <template>
     <div class="edit-popup">
         <popup
@@ -169,8 +170,8 @@ const getDetail = async (row: Record<string, any>) => {
 const handleSubmit = async () => {
     await formRef.value?.validate()
     const data = { ...formData,  }
-    mode.value == 'edit' 
-        ? await apiSystemMenu1Edit(data) 
+    mode.value == 'edit'
+        ? await apiSystemMenu1Edit(data)
         : await apiSystemMenu1Add(data)
     popupRef.value?.close()
     emit('success')
