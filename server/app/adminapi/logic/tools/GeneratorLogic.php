@@ -103,6 +103,7 @@ class GeneratorLogic extends BaseLogic
                 'id' => $params['id'],
                 'table_name' => $params['table_name'],
                 'table_comment' => $params['table_comment'],
+                'config_type' => $params['config_type'],
                 'template_type' => $params['template_type'],
                 'author' => $params['author'] ?? '',
                 'remark' => $params['remark'] ?? '',
