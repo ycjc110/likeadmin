@@ -182,17 +182,27 @@
                     </el-tab-pane>
                     <el-tab-pane label="生成配置" name="config">
                         <el-form-item label="生成类型" prop="config_type">
-                            <el-select
-                                class="w-80"
-                                v-model="formData.config_type"
-                            >
-                                <el-option
-                                    v-for="item in formData.table_type_all"
-                                    :key="item.id"
-                                    :value="item.id"
-                                    :label="item.name"
-                                />
-                            </el-select>
+                            <div className="w-80">
+                                <div>
+                                    <el-select
+                                        class="w-80"
+                                        v-model="formData.config_type"
+                                        @change="tableTypeChange"
+                                    >
+                                        <el-option
+                                            v-for="item in formData.table_type_all"
+                                            :key="item.id"
+                                            :value="item.id"
+                                            :label="item.name"
+                                        />
+                                    </el-select>
+                                </div>
+                                <div className="form-tips">
+                                    <div>
+                                        详情：{{ table_type_content }}
+                                    </div>
+                                </div>
+                            </div>
                         </el-form-item>
                         <el-form-item label="模板类型" prop="template_type">
                             <el-radio-group v-model="formData.template_type">
@@ -516,7 +526,7 @@ const getDetails = async () => {
         //@ts-ignore
         formData[key] = data[key]
     })
-
+    tableTypeChange()
     watch(
         () => formData.generate_type,
         (value) => {
@@ -599,6 +609,18 @@ watchEffect(()=>{
         }
     });
 })
+
+// 生成类型 选中 替换详情
+let table_type_content = ref('')
+const tableTypeChange = () => {
+    let _arrData = formData.table_type_all
+    _arrData.forEach((item)=>{
+        if(item.id === formData.config_type) {
+            table_type_content.value = item.content
+        }
+    })
+}
+
 
 getDetails()
 </script>

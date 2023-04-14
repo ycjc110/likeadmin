@@ -50,7 +50,7 @@ class GeneratorLogic extends BaseLogic
         $detail['delete'] = $options['delete'];
         $detail['tree'] = $options['tree'];
         $detail['relations'] = $options['relations'];
-        $detail['table_type_all'] = (new GenerateType)->field(['id', 'name'])->select()->toArray();
+        $detail['table_type_all'] = (new GenerateType)->select()->toArray();
         return $detail;
     }
 
