@@ -48,7 +48,7 @@ class VueApiGenerator extends BaseGenerator implements GenerateInterface
             $this->getRouteContent(),   // 路由名称
         ];
         // 获取模板路径
-        $templatePath = $this->getTemplatePath('vue/api');
+        $templatePath = $this->getTemplatePath($this->fronEnd . '/api');
         // 替换内容
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
         // var_dump('$needReplace', $needReplace);

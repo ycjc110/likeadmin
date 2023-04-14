@@ -68,7 +68,7 @@ class ValidateGenerator extends BaseGenerator implements GenerateInterface
             $this->getFiledContent(),
         ];
 
-        $templatePath = $this->getTemplatePath('php/validate');
+        $templatePath = $this->getTemplatePath($this->backEnd . '/validate');
 
         // 替换内容
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);

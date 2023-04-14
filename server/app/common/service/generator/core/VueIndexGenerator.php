@@ -66,13 +66,13 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
             $this->getLowerCamelName()
         ];
 
-        $templatePath = $this->getTemplatePath('vue/index');
+        $templatePath = $this->getTemplatePath($this->fronEnd . '/index');
 
         if ($this->isTreeCrud()) {
             // 插入树表相关
             array_push($needReplace, '{TREE_ID}', '{TREE_PID}');
             array_push($waitReplace, $this->treeConfig['tree_id'], $this->treeConfig['tree_pid']);
-            $templatePath = $this->getTemplatePath('vue/index-tree');
+            $templatePath = $this->getTemplatePath($this->fronEnd . '/index-tree');
         }
 
         // 替换内容
@@ -112,7 +112,7 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
                 $searchStubType = 'select';
             }
 
-            $templatePath = $this->getTemplatePath('vue/search_item/' . $searchStubType);
+            $templatePath = $this->getTemplatePath($this->fronEnd . '/search_item/' . $searchStubType);
             if (!file_exists($templatePath)) {
                 continue;
             }
@@ -153,15 +153,15 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
                 $column['dict_type'],
             ];
 
-            $templatePath = $this->getTemplatePath('vue/table_item/default');
+            $templatePath = $this->getTemplatePath($this->fronEnd . '/table_item/default');
             if ($column['view_type'] == 'imageSelect') {
-                $templatePath = $this->getTemplatePath('vue/table_item/image');
+                $templatePath = $this->getTemplatePath($this->fronEnd . '/table_item/image');
             }
             if (in_array($column['view_type'], ['select', 'radio', 'checkbox'])) {
-                $templatePath = $this->getTemplatePath('vue/table_item/options');
+                $templatePath = $this->getTemplatePath($this->fronEnd . '/table_item/options');
             }
             if ($column['column_type'] == 'int' && $column['view_type'] == 'datetime') {
-                $templatePath = $this->getTemplatePath('vue/table_item/datetime');
+                $templatePath = $this->getTemplatePath($this->fronEnd . '/table_item/datetime');
             }
             if (!file_exists($templatePath)) {
                 continue;

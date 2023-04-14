@@ -25,13 +25,6 @@ namespace app\common\service\generator\core;
 class ControllerGenerator extends BaseGenerator implements GenerateInterface
 {
     /**
-     * 模板路径配置
-     */
-    private $stubPathType = [
-        'php'=>'php/controller',
-        'php8'=>'php/controller',
-    ];
-    /**
      * @notes 替换变量
      * @return mixed|void
      * @author 段誉
@@ -67,7 +60,7 @@ class ControllerGenerator extends BaseGenerator implements GenerateInterface
             $this->getNoteDateContent(),            // 代码生成备注时间
         ];
         // 获取模板路径
-        $templatePath = $this->getTemplatePath('php/controller');
+        $templatePath = $this->getTemplatePath($this->backEnd . '/controller');
 
         // 替换内容 str_replace
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);

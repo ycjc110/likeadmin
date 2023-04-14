@@ -1,3 +1,4 @@
+<!-- vue3 -->
 <template>
     <div class="edit-popup">
         <popup
@@ -75,8 +76,8 @@ const getDetail = async (row: Record<string, any>) => {
 const handleSubmit = async () => {
     await formRef.value?.validate()
     const data = { ...formData, {CHECKBOX_JOIN} }
-    mode.value == 'edit' 
-        ? await api{UPPER_CAMEL_NAME}Edit(data) 
+    mode.value == 'edit'
+        ? await api{UPPER_CAMEL_NAME}Edit(data)
         : await api{UPPER_CAMEL_NAME}Add(data)
     popupRef.value?.close()
     emit('success')

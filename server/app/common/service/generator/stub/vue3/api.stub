@@ -1,3 +1,4 @@
+// vue3
 import request from '@/utils/request'
 
 // {COMMENT}列表

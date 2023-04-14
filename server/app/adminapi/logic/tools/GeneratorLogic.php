@@ -50,7 +50,7 @@ class GeneratorLogic extends BaseLogic
         $detail['delete'] = $options['delete'];
         $detail['tree'] = $options['tree'];
         $detail['relations'] = $options['relations'];
-        $detail['table_type_all'] = (new GenerateType)->select()->toArray();
+        $detail['table_type_all'] = (new GenerateType)->select();
         return $detail;
     }
 
@@ -207,7 +207,7 @@ class GeneratorLogic extends BaseLogic
     {
         try {
             // 获取数据表信息
-            $tables = GenerateTable::with(['table_column' => function ($query) {
+            $tables = GenerateTable::with(['tableType', 'table_column' => function ($query) {
                     $query->order('sort', 'desc');
                 }])
                 ->whereIn('id', $params['id'])
@@ -254,7 +254,7 @@ class GeneratorLogic extends BaseLogic
     {
         try {
             // 获取数据表信息
-            $table = GenerateTable::with(['table_column' => function ($query) {
+            $table = GenerateTable::with(['tableType', 'table_column' => function ($query) {
                     $query->order('sort', 'desc');
                 }])
                 ->whereIn('id', $params['id'])
