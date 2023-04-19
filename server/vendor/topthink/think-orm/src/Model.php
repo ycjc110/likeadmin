@@ -970,7 +970,7 @@ abstract class Model implements JsonSerializable, ArrayAccess, Arrayable, Jsonab
     }
 
     // ArrayAccess
-    public function offsetSet($name, $value)
+    public function offsetSet($name, $value): void
     {
         $this->setAttr($name, $value);
     }
@@ -980,12 +980,12 @@ abstract class Model implements JsonSerializable, ArrayAccess, Arrayable, Jsonab
         return $this->__isset($name);
     }
 
-    public function offsetUnset($name)
+    public function offsetUnset($name): void
     {
         $this->__unset($name);
     }
 
-    public function offsetGet($name)
+    public function offsetGet($name): mixed
     {
         return $this->getAttr($name);
     }
