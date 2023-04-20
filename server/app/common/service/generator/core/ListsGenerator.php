@@ -70,13 +70,13 @@ class ListsGenerator extends BaseGenerator implements GenerateInterface
             $this->getNoteDateContent(),
         ];
 
-        $templatePath = $this->getTemplatePath('php/lists');
+        $templatePath = $this->getTemplatePath($this->backEnd . '/lists');
         if ($this->isTreeCrud()) {
             // 插入树表相关
             array_push($needReplace, '{TREE_ID}', '{TREE_PID}');
             array_push($waitReplace, $this->treeConfig['tree_id'], $this->treeConfig['tree_pid']);
 
-            $templatePath = $this->getTemplatePath('php/tree_lists');
+            $templatePath = $this->getTemplatePath($this->backEnd . '/tree_lists');
         }
      
         // 替换内容

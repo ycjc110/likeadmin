@@ -43,15 +43,18 @@ class VueApiGenerator extends BaseGenerator implements GenerateInterface
 
         // 等待替换的内容
         $waitReplace = [
-            $this->getCommentContent(),
-            $this->getUpperCamelName(),
-            $this->getRouteContent(),
+            $this->getCommentContent(), // 描述
+            $this->getUpperCamelName(), // 大驼峰命名
+            $this->getRouteContent(),   // 路由名称
         ];
-
-        $templatePath = $this->getTemplatePath('vue/api');
-
+        // 获取模板路径
+        $templatePath = $this->getTemplatePath($this->fronEnd . '/api');
         // 替换内容
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
+        // var_dump('$needReplace', $needReplace);
+        // var_dump('$waitReplace', $waitReplace);
+        // var_dump('$templatePath', $templatePath);
+        // var_dump('$content', $content);die;
 
         $this->setContent($content);
     }
@@ -95,6 +98,11 @@ class VueApiGenerator extends BaseGenerator implements GenerateInterface
     {
         $dir = dirname(app()->getRootPath()) . '/admin/src/api/';
         $this->checkDir($dir);
+        // if (!empty($this->classDir)) {
+        //     $dir .= $this->classDir . '/';
+        //     $this->checkDir($dir);
+        // }
+        // var_dump('api$dir', $dir);die;
         return $dir;
     }
 

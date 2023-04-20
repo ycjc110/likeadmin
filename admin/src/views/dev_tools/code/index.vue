@@ -49,13 +49,13 @@
                     </template>
                     删除
                 </el-button>
-                <el-button
-                    v-perms="['tools.generator/generate']"
-                    :disabled="!selectData.length"
-                    @click="handleGenerate(selectData)"
-                >
-                    生成代码
-                </el-button>
+                <!--<el-button-->
+                <!--    v-perms="['tools.generator/generate']"-->
+                <!--    :disabled="!selectData.length"-->
+                <!--    @click="handleGenerate(selectData)"-->
+                <!--&gt;-->
+                <!--    生成代码-->
+                <!--</el-button>-->
             </div>
             <div class="mt-4">
                 <el-table

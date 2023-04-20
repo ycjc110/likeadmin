@@ -106,6 +106,17 @@ abstract class BaseGenerator
      */
     protected $treeConfig;
 
+    /**
+     * 后端stub目录
+     * @var array
+     */
+    protected $backEnd;
+
+    /**
+     * 前端stub目录
+     * @var array
+     */
+    protected $fronEnd;
 
     public function __construct()
     {
@@ -127,10 +138,14 @@ abstract class BaseGenerator
     {
         // 设置当前表信息
         $this->setTableData($tableData);
-        // 设置模块名
+        // 设置模块名 adminapi
         $this->setModuleName($tableData['module_name']);
         // 设置类目录
         $this->setClassDir($tableData['class_dir'] ?? '');
+        // 设置前端stub目录
+        $this->fronEnd = $tableData['tableType']['front_end'] ?? 'vue';
+        // 设置后端stub目录
+        $this->backEnd = $tableData['tableType']['back_end'] ?? 'php';
         // 替换模板变量
         $this->replaceVariables();
     }
@@ -202,11 +217,15 @@ abstract class BaseGenerator
         //生成方式  0-压缩包下载 1-生成到模块
         if ($this->tableData['generate_type']) {
             // 生成路径
+            // getModuleGenerateDir() 获取文件生成到模块的文件夹路径
+            // getGenerateName() 生成文件名
             $path = $this->getModuleGenerateDir() . $this->getGenerateName();
         } else {
             // 生成到runtime目录
             $path = $this->getRuntimeGenerateDir() . $this->getGenerateName();
         }
+        // var_dump('$this->getModuleGenerateDir()', $this->getModuleGenerateDir());
+        // var_dump('$this->getGenerateName()', $this->getGenerateName());
         // 写入内容
         file_put_contents($path, $this->content);
     }
@@ -286,6 +305,7 @@ abstract class BaseGenerator
      * @param string $moduleName
      * @author 段誉
      * @date 2022/6/22 18:07
+     * adminapi
      */
     public function setModuleName(string $moduleName): void
     {

@@ -75,7 +75,7 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
             $this->getTreeListsContent(),
         ];
 
-        $templatePath = $this->getTemplatePath('vue/edit');
+        $templatePath = $this->getTemplatePath($this->fronEnd . '/edit');
 
         // 替换内容
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
@@ -145,7 +145,7 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
     {
         $content = "";
         if ($this->isTreeCrud()) {
-            $content = file_get_contents($this->getTemplatePath('vue/other_item/editTreeConst'));
+            $content = file_get_contents($this->getTemplatePath($this->fronEnd . '/other_item/editTreeConst'));
         }
         return $content;
     }
@@ -175,7 +175,7 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
             $this->getUpperCamelName(),
         ];
 
-        $templatePath =  $this->getTemplatePath('vue/other_item/editTreeLists');
+        $templatePath =  $this->getTemplatePath($this->fronEnd . '/other_item/editTreeLists');
         if (file_exists($templatePath)) {
             $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
         }
@@ -242,7 +242,7 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
                 array_push($waitReplace, $this->treeConfig['tree_id'], $this->treeConfig['tree_name']);
             }
 
-            $templatePath = $this->getTemplatePath('vue/form_item/' . $viewType);
+            $templatePath = $this->getTemplatePath($this->fronEnd . '/form_item/' . $viewType);
             if (!file_exists($templatePath)) {
                 continue;
             }
@@ -322,7 +322,7 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
                 $this->getUpperCamelName(),
                 $column['dict_type'],
             ];
-            $templatePath = $this->getTemplatePath('vue/other_item/dictDataApi');
+            $templatePath = $this->getTemplatePath($this->fronEnd . '/other_item/dictDataApi');
             if (!file_exists($templatePath)) {
                 continue;
             }
@@ -400,7 +400,7 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
                 $column['column_name'],
                 $validateMsg,
             ];
-            $templatePath = $this->getTemplatePath('vue/other_item/formValidate');
+            $templatePath = $this->getTemplatePath($this->fronEnd . '/other_item/formValidate');
             if (!file_exists($templatePath)) {
                 continue;
             }
@@ -443,7 +443,13 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
     public function getModuleGenerateDir()
     {
         $dir = dirname(app()->getRootPath()) . '/admin/src/views/' . $this->getTableName() . '/';
+        // $dir = dirname(app()->getRootPath()) . '/admin/src/views/';
         $this->checkDir($dir);
+        // if (!empty($this->classDir)) {
+        //     $dir .= $this->classDir . '/';
+        //     $this->checkDir($dir);
+        // }
+        // var_dump('edit$dir', $dir);die;
         return $dir;
     }
 

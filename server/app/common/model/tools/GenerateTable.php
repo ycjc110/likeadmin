@@ -42,6 +42,17 @@ class GenerateTable extends BaseModel
     }
 
     /**
+     * @notes 关联数据表字段
+     * @return \think\model\relation\HasOne
+     * @author 段誉
+     * @date 2022/6/15 10:46
+     */
+    public function tableType()
+    {
+        return $this->hasOne(\app\common\model\generateType\GenerateType::class, 'id', 'config_type');
+    }
+
+    /**
      * @notes 模板类型描述
      * @param $value
      * @param $data

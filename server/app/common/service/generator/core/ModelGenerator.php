@@ -59,7 +59,7 @@ class ModelGenerator extends BaseGenerator implements GenerateInterface
             $this->getRelationModel(),
         ];
 
-        $templatePath = $this->getTemplatePath('php/model');
+        $templatePath = $this->getTemplatePath($this->backEnd . '/model');
 
         // 替换内容
         $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath);
@@ -198,7 +198,7 @@ class ModelGenerator extends BaseGenerator implements GenerateInterface
                 $config['local_key'],
             ];
 
-            $templatePath = $this->getTemplatePath('php/model/' . $config['type']);
+            $templatePath = $this->getTemplatePath($this->backEnd . '/model/' . $config['type']);
             if (!file_exists($templatePath)) {
                 continue;
             }

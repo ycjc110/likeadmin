@@ -138,7 +138,9 @@ class GenerateService
     {
         foreach ($this->getGeneratorClass() as $item) {
             $generator = app()->make($item);
+            // 初始化表表数据
             $generator->initGenerateData($tableData);
+            // 生成文件到模块或runtime目录
             $generator->generate();
             // 是否为压缩包下载
             if ($generator->isGenerateTypeZip()) {

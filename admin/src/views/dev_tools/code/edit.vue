@@ -59,7 +59,10 @@
                                 </template>
                             </el-table-column>
                             <el-table-column label="物理类型" prop="column_type" />
-                            <el-table-column label="必填" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_required" label="必填" @change="selectedAll('is_required')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_required"
@@ -68,7 +71,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="插入" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_insert" label="插入" @change="selectedAll('is_insert')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_insert"
@@ -77,7 +83,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="编辑" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_update" label="编辑" @change="selectedAll('is_update')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_update"
@@ -86,7 +95,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="列表" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_lists" label="列表" @change="selectedAll('is_lists')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_lists"
@@ -95,7 +107,10 @@
                                     />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="查询" width="80">
+                            <el-table-column width="80">
+                                <template #header>
+                                    <el-checkbox v-model="selectedAllObj.is_query" label="查询" @change="selectedAll('is_query')" :true-label="1" :false-label="0" />
+                                </template>
                                 <template v-slot="{ row }">
                                     <el-checkbox
                                         v-model="row.is_query"
@@ -114,6 +129,8 @@
                                         <el-option label="<" value="<" />
                                         <el-option label="<=" value="<=" />
                                         <el-option label="LIKE" value="like" />
+                                        <el-option label="LIKE%" value="like%" />
+                                        <el-option label="in" value="in" />
                                         <el-option label="BETWEEN" value="between" />
                                     </el-select>
                                 </template>
@@ -156,9 +173,37 @@
                                     </el-select>
                                 </template>
                             </el-table-column>
+                            <el-table-column label="字段排序" prop="column_comment" min-width="60">
+                                <template v-slot="{ row }">
+                                    <el-input v-model="row.sort" clearable />
+                                </template>
+                            </el-table-column>
                         </el-table>
                     </el-tab-pane>
                     <el-tab-pane label="生成配置" name="config">
+                        <el-form-item label="生成类型" prop="config_type">
+                            <div className="w-80">
+                                <div>
+                                    <el-select
+                                        class="w-80"
+                                        v-model="formData.config_type"
+                                        @change="tableTypeChange"
+                                    >
+                                        <el-option
+                                            v-for="item in formData.table_type_all"
+                                            :key="item.id"
+                                            :value="item.id"
+                                            :label="item.name"
+                                        />
+                                    </el-select>
+                                </div>
+                                <div className="form-tips">
+                                    <div>
+                                        详情：{{ table_type_content }}
+                                    </div>
+                                </div>
+                            </div>
+                        </el-form-item>
                         <el-form-item label="模板类型" prop="template_type">
                             <el-radio-group v-model="formData.template_type">
                                 <el-radio :label="0">单表（curd）</el-radio>
@@ -411,11 +456,13 @@ const formData = reactive({
     author: '',
     remark: '',
     template_type: 0,
+    config_type: 1,
     generate_type: 0,
     module_name: '',
     class_dir: '',
     class_comment: '',
     table_column: [] as any[],
+    table_type_all: [] as any[],
     menu: {
         pid: 0,
         name: '',
@@ -479,7 +526,7 @@ const getDetails = async () => {
         //@ts-ignore
         formData[key] = data[key]
     })
-
+    tableTypeChange()
     watch(
         () => formData.generate_type,
         (value) => {
@@ -513,7 +560,9 @@ const { optionsData } = useDictOptions<{
 
 const onSubmit = async () => {
     try {
+        // console.log(formRef.value);
         await formRef.value?.validate()
+        // console.log('formData', formData); return;
         await generateEdit(formData)
         router.back()
     } catch (error: any) {
@@ -523,6 +572,55 @@ const onSubmit = async () => {
         }
     }
 }
+
+type selectedAllObjType = {
+    is_required: number,
+    is_insert: number,
+    is_update: number,
+    is_lists: number,
+    is_query: number,
+}
+const selectedAllObj: selectedAllObjType = reactive({
+    is_required: 0,
+    is_insert: 0,
+    is_update: 0,
+    is_lists: 0,
+    is_query: 0,
+});
+const selectedAll = (type: 'is_required'|'is_insert'|'is_update'|'is_lists'|'is_query')=>{
+    if (selectedAllObj[type]) {
+        formData.table_column.forEach((item) => {
+            item[type] = 1;
+        });
+    } else {
+        formData.table_column.forEach((item) => {
+            item[type] = 0;
+        });
+    }
+}
+watchEffect(()=>{
+    // (Object.keys(selectedAllObj) as (keyof selectedAllObjType)[]).forEach((key: string) => {
+    (Object.keys(selectedAllObj) as Array<keyof selectedAllObjType>).forEach((key) => {
+        if(formData.table_column.length > 0
+            && formData.table_column.every(target=>target[key] === 1)){
+            selectedAllObj[key as keyof selectedAllObjType] = 1
+        } else {
+            selectedAllObj[key as keyof selectedAllObjType] = 0
+        }
+    });
+})
+
+// 生成类型 选中 替换详情
+let table_type_content = ref('')
+const tableTypeChange = () => {
+    let _arrData = formData.table_type_all
+    _arrData.forEach((item)=>{
+        if(item.id === formData.config_type) {
+            table_type_content.value = item.content
+        }
+    })
+}
+
 
 getDetails()
 </script>

@@ -208,6 +208,9 @@ function clear_file_domain($content)
  */
 function get_file_domain($content)
 {
+    if (empty($content)){
+        return $content;
+    }
     $preg = '/(<img .*?src=")[^https|^http](.*?)(".*?>)/is';
     $fileUrl = FileService::getFileUrl();
     return preg_replace($preg, "\${1}$fileUrl\${2}\${3}", $content);
@@ -295,4 +298,18 @@ function format_amount($float)
         return sprintf('%.1f', $float);
     }
     return $float;
+}
+
+/**
+ * @notes 匹配数组的key和字符串，返回key在数组中是第几个元素
+ * @param $str 要匹配的字符串
+ * @param $array 被查找数组
+ * @return int|mixed|string
+ * @author 段誉
+ * @date 2023/2/24 11:20
+ */
+function get_key_position($str, $array) {
+    $keys = array_keys($array);
+    $position = array_search($str, $keys);
+    return ($position !== false) ? $position+1 : 0;
 }

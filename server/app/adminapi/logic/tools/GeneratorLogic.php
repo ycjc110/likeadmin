@@ -18,6 +18,7 @@ use app\common\enum\GeneratorEnum;
 use app\common\logic\BaseLogic;
 use app\common\model\tools\GenerateColumn;
 use app\common\model\tools\GenerateTable;
+use app\common\model\generateType\GenerateType;
 use app\common\service\generator\GenerateService;
 use think\facade\Db;
 
@@ -39,15 +40,17 @@ class GeneratorLogic extends BaseLogic
      */
     public static function getTableDetail($params): array
     {
-        $detail = GenerateTable::with('table_column')
+        $detail = GenerateTable::with(['table_column' => function ($query) {
+                $query->order('sort', 'desc');
+            }])
             ->findOrEmpty((int)$params['id'])
             ->toArray();
-
         $options = self::formatConfigByTableData($detail);
         $detail['menu'] = $options['menu'];
         $detail['delete'] = $options['delete'];
         $detail['tree'] = $options['tree'];
         $detail['relations'] = $options['relations'];
+        $detail['table_type_all'] = (new GenerateType)->select();
         return $detail;
     }
 
@@ -100,6 +103,7 @@ class GeneratorLogic extends BaseLogic
                 'id' => $params['id'],
                 'table_name' => $params['table_name'],
                 'table_comment' => $params['table_comment'],
+                'config_type' => $params['config_type'],
                 'template_type' => $params['template_type'],
                 'author' => $params['author'] ?? '',
                 'remark' => $params['remark'] ?? '',
@@ -120,6 +124,7 @@ class GeneratorLogic extends BaseLogic
                     'column_comment' => $item['column_comment'] ?? '',
                     'is_required' => $item['is_required'] ?? 0,
                     'is_insert' => $item['is_insert'] ?? 0,
+                    'sort' => $item['sort'] ?? 0,
                     'is_update' => $item['is_update'] ?? 0,
                     'is_lists' => $item['is_lists'] ?? 0,
                     'is_query' => $item['is_query'] ?? 0,
@@ -202,14 +207,18 @@ class GeneratorLogic extends BaseLogic
     {
         try {
             // 获取数据表信息
-            $tables = GenerateTable::with(['table_column'])
+            $tables = GenerateTable::with(['tableType', 'table_column' => function ($query) {
+                    $query->order('sort', 'desc');
+                }])
                 ->whereIn('id', $params['id'])
                 ->select()->toArray();
-
+            // 创建类的实例 已经存在则直接获取
             $generator = app()->make(GenerateService::class);
+            // 删除生成文件夹内容
             $generator->delGenerateDirContent();
             $flag = array_unique(array_column($tables, 'table_name'));
             $flag = implode(',', $flag);
+            // 设置生成状态
             $generator->setGenerateFlag(md5($flag . time()), false);
 
             // 循环生成
@@ -245,7 +254,9 @@ class GeneratorLogic extends BaseLogic
     {
         try {
             // 获取数据表信息
-            $table = GenerateTable::with(['table_column'])
+            $table = GenerateTable::with(['tableType', 'table_column' => function ($query) {
+                    $query->order('sort', 'desc');
+                }])
                 ->whereIn('id', $params['id'])
                 ->findOrEmpty()->toArray();
 
@@ -319,9 +330,11 @@ class GeneratorLogic extends BaseLogic
     public static function initTableColumn($column, $tableId)
     {
         $defaultColumn = ['id', 'create_time', 'update_time', 'delete_time'];
+        // var_dump('initTableColumn1', $column, $tableId);
 
         $insertColumn = [];
-        foreach ($column as $value) {
+        foreach ($column as $str => $value) {
+            // var_dump('initTableColumn2', $str, $value);die;
             $required = 0;
             if ($value['notnull'] && !$value['primary'] && !in_array($value['name'], $defaultColumn)) {
                 $required = 1;
@@ -334,6 +347,7 @@ class GeneratorLogic extends BaseLogic
                 'column_type' => self::getDbFieldType($value['type']),
                 'is_required' => $required,
                 'is_pk' => $value['primary'] ? 1 : 0,
+                'sort' => count($column) - get_key_position($str, $column) + 1,
             ];
 
             if (!in_array($value['name'], $defaultColumn)) {
