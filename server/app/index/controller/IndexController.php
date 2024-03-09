@@ -25,6 +25,7 @@ class IndexController extends BaseController
         if (file_exists($template)) {
             return view($template);
         }
+        // 测试提交
         return JsonService::success($name);
     }
 
