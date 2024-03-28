@@ -24,3 +24,8 @@ export function api{UPPER_CAMEL_NAME}Delete(params: any) {
 export function api{UPPER_CAMEL_NAME}Detail(params: any) {
     return request.get({ url: '/{ROUTE}/detail', params })
 }
+
+// {COMMENT}关联数据
+export function api{UPPER_CAMEL_NAME}RelationDatas(params: any){
+    return request.get({ url: '/{ROUTE}/relationDatas', params });
+}

@@ -101,5 +101,24 @@ class {UPPER_CAMEL_NAME}Controller extends {EXTENDS_CONTROLLER}
         return $this->data($result);
     }
 
+    /**
+     * @notes 获取关联表数据列表
+     * @return \think\response\Json
+     * @author {AUTHOR}
+     * @date {DATE}
+     **/
+    public function relationDatas()
+    {
+        $field = input('field/s','');//关联字段名
+        $show_field = input('show_field/s','');//显示字段名
+        $title = input('title/s','');//模糊搜索
+        $ids = input('ids/s','');//指定ID列表
+        $page = input('page/i',1);
+        $pageSize = input('pageSize/i',10);
+        $ids = $ids?explode(',',$ids):null;
+        list($total,$rows) = {UPPER_CAMEL_NAME}Logic::relationDatas($field,$show_field,$ids,$title,$page,$pageSize);
+        return $this->success('',['total'=>$total,'rows'=>$rows]);
+    }
+
 
 }

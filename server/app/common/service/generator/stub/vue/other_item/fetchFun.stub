@@ -1,0 +1,10 @@
+(params: any)=>{
+    return new Promise((resolv,reject)=>{
+        const r = api{UPPER_CAMEL_NAME}Lists(params);
+        r.then(async r=>{
+            {RELATION_DATAS}
+            resolv(r);
+        })
+        return r;
+    });
+}

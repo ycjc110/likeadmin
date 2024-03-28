@@ -1,0 +1,5 @@
+<el-table-column label="{COLUMN_COMMENT}" prop="{COLUMN_NAME}">
+    <template #default="{ row }">
+        {{relationData.{COLUMN_NAME}[row.{COLUMN_NAME}]}}
+    </template>
+</el-table-column>

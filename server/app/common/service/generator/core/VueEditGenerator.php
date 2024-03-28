@@ -258,6 +258,12 @@ class VueEditGenerator extends BaseGenerator implements GenerateInterface
                 array_push($waitReplace, $stubItemValue);
             }
 
+            // 关联表字段处理
+            if ($column['view_type'] == 'relationData') {
+                array_push($needReplace, '{UPPER_CAMEL_NAME}');
+                array_push($waitReplace, $this->getUpperCamelName());
+            }
+
             $content .= $this->replaceFileData($needReplace, $waitReplace, $templatePath) . PHP_EOL;
         }
 

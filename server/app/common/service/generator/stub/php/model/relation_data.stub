@@ -1,0 +1,25 @@
+
+    /**
+     * @notes 获取关联表数据列表
+     * @return array
+     * @author {AUTHOR}
+     * @date {DATE}
+     **/
+    public static function relationDatas(string $field,string $show_field,int|array|null $ids,string $title,int $page=1,int $pageSize=10): array
+    {
+        switch($field){
+            {RELATIONS}
+            default:
+                return [0,[]];
+        }
+        $model = $model->field([
+                        $model->getPk().' as id',
+                        $show_field.' as title'
+                    ]);
+        $ids && $model = $model->where([$model->getPk()=>$ids]);
+        $title && $model = $model->where($show_field,'like','%'.$title.'%');
+        $total = $model->count();
+        $ids || $model = $model->limit(($page-1)*$pageSize,$pageSize);
+        $rows = array_map(fn($x)=>['id'=>$x['id'],'title'=>$x['title']],$model->select()->toArray());
+        return [$total,$rows];
+    }

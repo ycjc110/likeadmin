@@ -129,12 +129,17 @@
                                         <el-option label="日期控件" value="datetime" />
                                         <el-option label="图片选择控件" value="imageSelect" />
                                         <el-option label="富文本控件" value="editor" />
+                                        <el-option label="关联表" value="relationData" />
                                     </el-select>
                                 </template>
                             </el-table-column>
                             <el-table-column label="字典类型" min-width="120">
                                 <template v-slot="{ row }">
+                                    <el-input v-model="row.dict_type" clearable
+                                        placeholder="关联表的显示字段名"
+                                        v-if="row.view_type=='relationData'"/>
                                     <el-select
+                                        v-else
                                         v-model="row.dict_type"
                                         clearable
                                         :disabled="
