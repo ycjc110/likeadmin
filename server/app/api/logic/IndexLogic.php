@@ -90,7 +90,7 @@ class IndexLogic extends BaseLogic
      */
     public static function getDecorate($id)
     {
-        return DecoratePage::field(['type', 'name', 'data'])
+        return DecoratePage::field(['type', 'name', 'data', 'meta'])
             ->findOrEmpty($id)->toArray();
     }
 
@@ -127,6 +127,7 @@ class IndexLogic extends BaseLogic
         ];
         // 网址信息
         $website = [
+            'h5_favicon' => FileService::getFileUrl(ConfigService::get('website', 'h5_favicon')),
             'shop_name' => ConfigService::get('website', 'shop_name'),
             'shop_logo' => FileService::getFileUrl(ConfigService::get('website', 'shop_logo')),
         ];
