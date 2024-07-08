@@ -18,7 +18,8 @@ namespace app\adminapi\http\middleware;
 
 use app\common\{
     cache\AdminAuthCache,
-    service\JsonService
+    service\JsonService,
+    service\ConfigService
 };
 use think\helper\Str;
 
@@ -44,7 +45,9 @@ class AuthMiddleware
             return $next($request);
         }
 
-        if ($request->adminInfo['login_ip'] != request()->ip()) {
+        //判断管理员IP是否变动
+        $loginip_check = ConfigService::get('admin_login', 'loginip_check');
+        if ($loginip_check && $request->adminInfo['login_ip'] != request()->ip()) {
             return JsonService::fail('ip地址发生变化，请重新登录', [], -1);
         }
 
