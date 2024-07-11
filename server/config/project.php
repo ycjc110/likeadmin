@@ -26,6 +26,8 @@ return [
         'password_error_times' => 5,
         // 限制禁止多少分钟不能登录
         'limit_login_time' => 30,
+        //是否开启IP变动检测
+        'loginip_check' => false,
     ],
 
     // 唯一标识，密码盐、路径加密等
