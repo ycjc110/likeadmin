@@ -62,7 +62,7 @@ class AdminValidate extends BaseValidate
      */
     public function sceneAdd()
     {
-        return $this->remove(['password', 'edit'])
+        return $this->remove('password', 'edit')
             ->remove('id', true)
             ->remove('disable', true);
     }
