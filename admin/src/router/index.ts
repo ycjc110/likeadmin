@@ -11,7 +11,18 @@ const modules = import.meta.glob('/src/views/**/*.vue')
 export function getModulesKey() {
     return Object.keys(modules).map((item) => item.replace('/src/views/', '').replace('.vue', ''))
 }
-
+// 生成扁平化路由配置对象
+export function createFlatAsyncRoutes(routes: any[], parentPath: string = '/') {
+    let routeRecords: any[] = [];
+    routes.forEach((route) => {
+        if (route.type === MenuEnum['CATALOGUE']) {
+            routeRecords.push(...createFlatAsyncRoutes(route.children, parentPath + route.paths + '/'));
+        } else {
+            routeRecords.push(createFlatRouteRecord(route, parentPath));
+        }
+    });
+    return routeRecords;
+}
 // 过滤路由所需要的数据
 export function filterAsyncRoutes(routes: any[], firstRoute = true) {
     return routes.map((route) => {
@@ -53,7 +64,41 @@ export function createRouteRecord(route: any, firstRoute: boolean): RouteRecordR
     }
     return routeRecord
 }
+// 创建一条扁平化路由记录
+export function createFlatRouteRecord(route: any, parentPath: string): RouteRecordRaw {
 
+    //@ts-ignore
+    const routeRecord: RouteRecordRaw = {
+        path: parentPath + route.paths,
+        name: Symbol(route.paths),
+        meta: {
+            hidden: !route.is_show,
+            keepAlive: !!route.is_cache,
+            title: route.name,
+            perms: route.perms,
+            query: route.params,
+            icon: route.icon,
+            type: route.type,
+            activeMenu: route.selected
+        }
+    };
+    //@ts-ignore
+    if ((!(routeRecord.meta.hidden)) && routeRecord.meta.keepAlive) {
+        console.log(routeRecord.path);
+    }
+    switch (route.type) {
+        case MenuEnum.CATALOGUE:
+            // routeRecord.component = firstRoute ? LAYOUT : RouterView;
+            // if (!route.children) {
+            // 	routeRecord.component = RouterView;
+            // }
+            break;
+        case MenuEnum.MENU:
+            routeRecord.component = loadRouteView(route.component);
+            break;
+    }
+    return routeRecord;
+}
 // 动态加载组件
 export function loadRouteView(component: string) {
     try {

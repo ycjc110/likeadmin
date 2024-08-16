@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import cache from '@/utils/cache'
 import type { RouteRecordRaw } from 'vue-router'
 import { getUserInfo, login, logout } from '@/api/user'
-import router, { filterAsyncRoutes } from '@/router'
+import router, { filterAsyncRoutes, createFlatAsyncRoutes } from '@/router'
 import { TOKEN_KEY } from '@/enums/cacheEnums'
 import { PageEnum } from '@/enums/pageEnum'
 import { clearAuthInfo, getToken } from '@/utils/auth'
@@ -10,6 +10,8 @@ export interface UserState {
     token: string
     userInfo: Record<string, any>
     routes: RouteRecordRaw[]
+    // 扁平化的路由
+    flatRoutes: RouteRecordRaw[];
     perms: string[]
 }
 
@@ -21,6 +23,8 @@ const useUserStore = defineStore({
         userInfo: {},
         // 路由
         routes: [],
+        // 扁平化的路由
+        flatRoutes: [],
         // 权限
         perms: []
     }),
@@ -66,9 +70,10 @@ const useUserStore = defineStore({
             return new Promise((resolve, reject) => {
                 getUserInfo()
                     .then((data) => {
-                        this.userInfo = data.user
+                        this.userInfo = data.userz
                         this.perms = data.permissions
                         this.routes = filterAsyncRoutes(data.menu)
+                        this.flatRoutes = createFlatAsyncRoutes(data.menu);
                         resolve(data)
                     })
                     .catch((error) => {
