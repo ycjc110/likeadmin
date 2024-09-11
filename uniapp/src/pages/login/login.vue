@@ -18,8 +18,8 @@
             />
         </view>
         <view class="w-full mt-[140rpx] pb-[60rpx]">
-            <!-- #ifdef MP-WEIXIN || H5 -->
             <block v-if="!phoneLogin">
+                <!-- #ifdef MP-WEIXIN || H5 -->
                 <view v-if="isOpenOtherAuth && isWeixin && inWxAuth">
                     <u-button
                         type="primary"
