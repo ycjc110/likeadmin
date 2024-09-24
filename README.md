@@ -1,19 +1,17 @@
-<a href="https://www.likeshop.cn">![likeshop全开源商城](/server/public/readme/likeshop.png)</a><br>
-
-<a href="https://www.chatmoney.cn">![likeshop全开源商城](/server/public/readme/chatmoney.png)</a><br>
-
  <h1 align="center">likeadmin（PHP）
  通用管理后台</h1>
 <h4 align="center">🚀快速开发 🛠️ 一键生成代码 ✅后台多端自适应 📱手机端 🖥️PC（电脑）端前台</h4> 
 <p align="center">
+<p align="center"><a href="https://gitee.com/likeadmin/likeadmin_php_saas">⬇⬇SaaS版点击这里⬇⬇</a></p>
+<p align="center">
 <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8-8892bf"></a>
-<a href="https://www.tslang.cn/"><img src="https://img.shields.io/badge/TypeScript-3-294e80"></a>
+<a href="https://www.tslang.cn/"><img src="https://img.shields.io/badge/TypeScript-5-294e80"></a>
 <a href="#"><img src="https://img.shields.io/badge/ThinkPHP-8.0-6fb737"></a>
-<a href="#"><img src="https://img.shields.io/badge/Vue.js-3-4eb883"></a>
-<a href="#"><img src="https://img.shields.io/badge/vite-2-ffc018"></a>
-<a href="#"><img src="https://img.shields.io/badge/Element Plus-2-409eff"></a>
-<a href="https://uniapp.dcloud.io/"><img src="https://img.shields.io/badge/uniapp--d85806"></a>
-<a href="https://www.nuxtjs.cn/"><img src="https://img.shields.io/badge/Nuxt.js--18bc78"></a>
+<a href="#"><img src="https://img.shields.io/badge/Vue.js-3.5-4eb883"></a>
+<a href="#"><img src="https://img.shields.io/badge/vite-5-ffc018"></a>
+<a href="#"><img src="https://img.shields.io/badge/Element Plus-2.8-409eff"></a>
+<a href="https://uniapp.dcloud.io/"><img src="https://img.shields.io/badge/uniapp-3-d85806"></a>
+<a href="https://www.nuxtjs.cn/"><img src="https://img.shields.io/badge/Nuxt.js-3-18bc78"></a>
 </p>
 <p align="center">
 <a href="https://mp.weixin.qq.com/"><img src="https://img.shields.io/badge/微信-公众号-05ce66"></a>
@@ -27,11 +25,12 @@
 <a href="https://www.aliyun.com/"><img src="https://img.shields.io/badge/阿里云-短信-ff6a00"></a>
 <a href="https://www.qiniu.com/"><img src="https://img.shields.io/badge/七牛云-OSS-07beff"></a>
 </p>
-</p>
-<div align="center">
-  <img src="/server/public/readme/likeadmin.png" /><br>
-</div>
-<br>
+
+![](/server/public/readme/likeadmin.png)
+
+<a href="https://www.likeshop.cn">![likeshop全开源商城](/server/public/readme/likeshop.png)</a><br>
+
+<a href="https://www.chatmoney.cn">![likeshop全开源商城](/server/public/readme/chatmoney.png)</a><br>
 
 ## 🚀🚀🚀docker 本地一句命令快速部署体验
 
@@ -43,7 +42,7 @@
  docker run -d --name likeadmin_php  -p 20221:80 -e MYSQL_ROOT_PASSWORD=root  registry.cn-guangzhou.aliyuncs.com/likeadmin/likeadmin_php:latest
 ```
 
-如果需要自定义参数永久挂载数据，在终端运行以下命令，其中"[]"改成自定义参数。
+如果需要自定义参数永久挂载数据，在终端运行以下命令，其中整个"[]"改成自定义参数。
 
 ```shell
 docker run -d --name likeadmin_php \
@@ -144,4 +143,4 @@ PC 端前台使用 Nuxt.js，支持服务器端渲染(SSR)，对 SEO 友好。
 
 ### 🛠️  代码生成器
 
-一键生成前后端业务代码，大大提示开发效率。
+一键生成前后端业务代码，大大提升开发效率。

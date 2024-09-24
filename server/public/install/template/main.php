@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>likeadmin安装</title>
-    <link rel="stylesheet" type="text/css" href="https://www.layuicdn.com/layui/css/layui.css" />
+    <link rel="stylesheet" type="text/css" href="./css/layui.css" />
     <link rel="stylesheet" type="text/css" href="./css/mounted.css" />
     <link rel="shortcut icon" href="./favicon.ico" />
 </head>
@@ -470,7 +470,7 @@
                                             <img src="./images/icon_mountSuccess.png" />
                                         </div>
                                         <div class="mt16 result">安装完成，进入管理后台</div>
-                                        <div style="margin-top: 5px;font-size:14px;">版本号：1.9.1</div>
+                                        <div style="margin-top: 5px;font-size:14px;">版本号：1.9.4</div>
                                         <div class="tips">
                                             为了您站点的安全，安装完成后即可将网站根目录下的“install”文件夹删除，或者config/目录下创建install.lock文件防止重复安装。
                                         </div>
@@ -514,7 +514,7 @@
     <footer>
         Copyright © 2019-<?= date('Y') ?> 广州好象科技有限公司 粤ICP备16101670号-2
     </footer>
-    <script src="https://www.layuicdn.com/layui/layui.js"></script>
+    <script src="./js/layui.js"></script>
     <?php if (count($successTables) > 0): ?>
         <script>
             var successTables = eval(<?= json_encode($successTables) ?>);
