@@ -31,7 +31,13 @@ class CacheLogic extends BaseLogic
      */
     public static function clear()
     {
-       Cache::clear();
-       del_target_dir(app()->getRootPath().'runtime/file',true);
+        $redis = Cache::store()->handler();
+        if ($redis !== null) {
+            $keys = $redis->keys(env('cache.prefix') . '*');
+            foreach ($keys as $key => $value) {
+                $redis->del($value);
+            }
+        }
+        del_target_dir(app()->getRootPath() . 'runtime/file', true);
     }
 }
