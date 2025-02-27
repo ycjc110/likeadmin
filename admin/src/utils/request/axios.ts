@@ -46,6 +46,9 @@ export class Axios {
         this.axiosInstance.interceptors.request.use(
             (config) => {
                 this.addCancelToken(config)
+                if (response.data instanceof Blob) {
+                    return response
+                }
                 if (isFunction(requestInterceptorsHook)) {
                     config = requestInterceptorsHook(config) as InternalAxiosRequestConfig
                 }
