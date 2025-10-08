@@ -40,8 +40,7 @@ class OfficialAccountMenuLogic extends BaseLogic
             ConfigService::set('oa_setting', 'menu', $params);
             return true;
         } catch (\Exception $e) {
-            OfficialAccountMenuLogic::setError($e->getMessage());
-            return false;
+            return self::setError($e->getMessage());
         }
     }
 
@@ -197,8 +196,7 @@ class OfficialAccountMenuLogic extends BaseLogic
             return false;
 
         } catch (\Exception $e) {
-            self::setError($e->getMessage());
-            return false;
+            return self::setError($e->getMessage());
         }
     }
 
