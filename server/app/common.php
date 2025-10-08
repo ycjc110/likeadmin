@@ -207,14 +207,13 @@ function clear_file_domain($content)
  * @author 段誉
  * @date 2024/2/5 16:36
  */
-function get_file_domain($content)
+ function get_file_domain($content)
 {
     $fileUrl = FileService::getFileUrl();
     $imgPreg = '/(<img .*?src=")(?!https?:\/\/)([^"]*)(".*?>)/is';
-    $videoPreg = '/(<video .*?src=")(?!https?:\/\/)([^"]*)(".*?>)/is';
-    $content = preg_replace($imgPreg, "\${1}$fileUrl\${2}\${3}", $content);
-    $content = preg_replace($videoPreg, "\${1}$fileUrl\${2}\${3}", $content);
-    return $content;
+    $videoPreg = '/(<video .*?src=")(?!https?:\/\/)([^"]*\.mp4)(".*?>)/is';
+    $content = preg_replace($imgPreg, "\${1}{$fileUrl}\${2}\${3}", $content);
+    return preg_replace($videoPreg, "\${1}{$fileUrl}\${2}\${3}", $content);
 }
 
 /**
