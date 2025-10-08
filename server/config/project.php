@@ -1,7 +1,17 @@
 <?php
 return [
     // 系统版本号
-    'version' => '1.9.4',
+    'version' => '1.9.5',
+
+    // CDN 配置
+    'cdn' => [
+        // 针对 CDN 的 IP转发获取，用来获取用户真实IP，从上到下按顺序去获取
+        'ip_headers' => [
+            'EO-Connecting-IP', // 腾讯云 EO 头
+            'X-REAL-IP', // Nginx 头 - 大多数CDN转发用到的
+            'X-Forwarded-For', // Nginx 头 - 部分CDN转发用到的
+        ],
+    ],
 
     // 官网
     'website' => [
