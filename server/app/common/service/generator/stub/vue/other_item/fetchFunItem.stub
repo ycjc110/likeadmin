@@ -1,0 +1,5 @@
+relationData.value.{COLUMN_NAME} = (await api{UPPER_CAMEL_NAME}RelationDatas({
+                        field:'{COLUMN_NAME}',
+                        show_field:'{DICT_TYPE}',
+                        ids: Array.from(new Set(r.lists.map((x:any)=>x.{COLUMN_NAME}))).join(',')
+                    })).rows.reduce((o:any,i:any)=>{o[i.id]=i.title;return o},{});

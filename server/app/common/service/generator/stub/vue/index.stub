@@ -64,7 +64,7 @@
 <script lang="ts" setup name="{SETUP_NAME}Lists">
 import { usePaging } from '@/hooks/usePaging'
 import { useDictData } from '@/hooks/useDictOptions'
-import { api{UPPER_CAMEL_NAME}Lists, api{UPPER_CAMEL_NAME}Delete } from '@/api/{API_DIR}'
+import { api{UPPER_CAMEL_NAME}Lists, api{UPPER_CAMEL_NAME}Delete, api{UPPER_CAMEL_NAME}RelationDatas } from '@/api/{API_DIR}'
 import { timeFormat } from '@/utils/util'
 import feedback from '@/utils/feedback'
 import EditPopup from './edit.vue'
@@ -89,10 +89,10 @@ const handleSelectionChange = (val: any[]) => {
 
 // 获取字典数据
 const { dictData } = useDictData('{DICT_DATA}')
-
+{RELATION_DATA_REF}
 // 分页相关
 const { pager, getLists, resetParams, resetPage } = usePaging({
-    fetchFun: api{UPPER_CAMEL_NAME}Lists,
+    fetchFun: {FETCH_FUN},
     params: queryParams
 })
 

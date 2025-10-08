@@ -103,4 +103,16 @@ class {UPPER_CAMEL_NAME}Logic extends BaseLogic
     {
         return {UPPER_CAMEL_NAME}::findOrEmpty($params['{PK}'])->toArray();
     }
+
+    /**
+     * @notes 获取关联表数据列表
+     * @param $params
+     * @return array
+     * @author {AUTHOR}
+     * @date {DATE}
+     **/
+    public static function relationDatas($field,$show_field,$ids=null,$title='',$page=1,$pageSize=10): array
+    {
+        return {UPPER_CAMEL_NAME}::relationDatas($field,$show_field,$ids,$title,$page,$pageSize);
+    }
 }

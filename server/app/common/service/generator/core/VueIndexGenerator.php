@@ -48,7 +48,9 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
             '{PERMS_ADD}',
             '{PERMS_EDIT}',
             '{PERMS_DELETE}',
-            '{SETUP_NAME}'
+            '{SETUP_NAME}',
+            '{RELATION_DATA_REF}',
+            '{FETCH_FUN}',
         ];
 
         // 等待替换的内容
@@ -63,7 +65,9 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
             $this->getPermsContent(),
             $this->getPermsContent('edit'),
             $this->getPermsContent('delete'),
-            $this->getLowerCamelName()
+            $this->getLowerCamelName(),
+            $this->getRealtionDataRef(),
+            $this->getFetchFun(),
         ];
 
         $templatePath = $this->getTemplatePath('vue/index');
@@ -116,6 +120,13 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
             if (!file_exists($templatePath)) {
                 continue;
             }
+
+            // 关联表字段处理
+            if ($column['view_type'] == 'relationData') {
+                array_push($needReplace, '{UPPER_CAMEL_NAME}');
+                array_push($waitReplace, $this->getUpperCamelName());
+            }
+
             $content .= $this->replaceFileData($needReplace, $waitReplace, $templatePath) . PHP_EOL;
         }
 
@@ -162,6 +173,9 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
             }
             if ($column['column_type'] == 'int' && $column['view_type'] == 'datetime') {
                 $templatePath = $this->getTemplatePath('vue/table_item/datetime');
+            }
+            if ($column['view_type'] == 'relationData') {
+                $templatePath = $this->getTemplatePath('vue/table_item/relationData');
             }
             if (!file_exists($templatePath)) {
                 continue;
@@ -215,6 +229,9 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
         $content = '';
         $isExist = [];
         foreach ($this->tableColumn as $column) {
+            if ($column['view_type'] == 'relationData') {
+                continue;
+            }
             if (empty($column['dict_type']) || $column['is_pk']) {
                 continue;
             }
@@ -228,6 +245,75 @@ class VueIndexGenerator extends BaseGenerator implements GenerateInterface
             $content = substr($content, 0, -1);
         }
         return $this->setBlankSpace($content, '');
+    }
+
+    /**
+     * @notes 获取关联表数据
+     * @return string
+     * @author 心衍
+     * @date 2022/6/23 11:58
+     */
+    public function getRealtionDataRef(){
+        $columns = array_filter($this->tableColumn,fn($column)=>
+            $column['view_type'] == 'relationData'
+        );
+        if ($columns){
+            $content = '// 数据源数据'.PHP_EOL;
+            $content.= 'const relationData = ref({'.PHP_EOL;
+            foreach ($columns as $column) {
+                $content.= "    {$column['column_name']}: [],".PHP_EOL;
+            }
+            $content.= '});'.PHP_EOL;
+            return $this->setBlankSpace($content, '');
+        }
+        return '';
+    }
+
+    /**
+     * @notes 获取加载数据的Api接口
+     * @return string
+     * @author 心衍
+     * @date 2022/6/23 11:58
+     */
+    public function getFetchFun(){
+        $content = 'api'.$this->getUpperCamelName().'Lists';
+        $columns = array_filter($this->tableColumn,fn($column)=>
+            $column['view_type'] == 'relationData'
+        );
+        if ($columns){
+            $templatePath = $this->getTemplatePath('vue/other_item/fetchFunItem');
+            if (!file_exists($templatePath)) {
+                return $content;
+            }
+            $fetchFunItem = '';
+            foreach ($columns as $column) {
+                $needReplace = [
+                    '{UPPER_CAMEL_NAME}',
+                    '{COLUMN_NAME}',
+                    '{DICT_TYPE}',
+                ];
+                $waitReplace = [
+                    $this->getUpperCamelName(),
+                    $column['column_name'],
+                    $column['dict_type'],
+                ];
+                $fetchFunItem.= '            '.$this->replaceFileData($needReplace, $waitReplace, $templatePath) . PHP_EOL;
+            }
+            $templatePath = $this->getTemplatePath('vue/other_item/fetchFun');
+            if (!file_exists($templatePath)) {
+                return $content;
+            }
+            $needReplace = [
+                '{UPPER_CAMEL_NAME}',
+                '{RELATION_DATAS}',
+            ];
+            $waitReplace = [
+                $this->getUpperCamelName(),
+                trim($fetchFunItem),
+            ];
+            $content = $this->replaceFileData($needReplace, $waitReplace, $templatePath) . PHP_EOL;
+        }
+        return $content;
     }
 
 

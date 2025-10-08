@@ -205,6 +205,32 @@ class ModelGenerator extends BaseGenerator implements GenerateInterface
             $tpl .= $this->replaceFileData($needReplace, $waitReplace, $templatePath) . PHP_EOL;
         }
 
+        if ($tpl) {
+            $templatePath = $this->getTemplatePath('php/model/relation_data');
+            if (file_exists($templatePath)) {
+                $relations = '';
+                foreach ($this->relationConfig as $config) {
+                    if (empty($config) || empty($config['name']) || empty($config['model'])) {
+                        continue;
+                    }
+                    $relations.= "            case '{$config['local_key']}':".PHP_EOL;
+                    $relations.= "                \$model = new {$config['model']};".PHP_EOL;
+                    $relations.= "                break;".PHP_EOL;
+                }
+                $needReplace = [
+                    '{AUTHOR}',
+                    '{DATE}',
+                    '{RELATIONS}',
+                ];
+                $waitReplace = [
+                    $this->getAuthorContent(),
+                    $this->getNoteDateContent(),
+                    trim($relations),
+                ];
+                $tpl .= $this->replaceFileData($needReplace, $waitReplace, $templatePath) . PHP_EOL;
+            }
+        }
+
         return $tpl;
     }
 
